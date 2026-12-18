@@ -30,10 +30,10 @@ It does not change the original folder. It refuses a folder with links, a folder
 ## Then
 
 1. Run `mcnet validate`. It lists the files without a rule.
-2. Write [rules](/concepts/rules/) in the manifests, one per folder or file, and run `mcnet rules sync`.
-3. Run `mcnet validate` again. Declare each `secret-plaintext` it finds as a [secret](/concepts/secrets/).
+2. Write [rules](/mcnet-docs/concepts/rules/) in the manifests, one per folder or file, and run `mcnet rules sync`.
+3. Run `mcnet validate` again. Declare each `secret-plaintext` it finds as a [secret](/mcnet-docs/concepts/secrets/).
 4. Check what Git would commit with `git status`, then commit.
-5. Make the jars available to other machines: [upload them to a bucket](/guides/bucket/), or give each pin a `url`.
+5. Make the jars available to other machines: [upload them to a bucket](/mcnet-docs/guides/bucket/), or give each pin a `url`.
 
 ## Another server like this one
 

@@ -26,9 +26,9 @@ my-network/
             └── .gitignore    generated from the rules
 ```
 
-- `server.json` pins the runtime files and plugin jars of a server. See [its format](/reference/server-json/).
+- `server.json` pins the runtime files and plugin jars of a server. See [its format](/mcnet-docs/reference/server-json/).
 - `files/` is the folder the server runs in.
-- `manifests/` says which files of `files/` go to Git and which values are secret. See [manifests](/reference/manifests/).
+- `manifests/` says which files of `files/` go to Git and which values are secret. See [manifests](/mcnet-docs/reference/manifests/).
 - `schema/` holds JSON schemas for editors. The presence of `schema/server.schema.json` is what marks the root of a network.
 
 ## Finding the network

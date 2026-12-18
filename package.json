@@ -1,5 +1,5 @@
 {
-  "name": "mcnet-rust-docs",
+  "name": "mcnet-docs",
   "type": "module",
   "private": true,
   "version": "0.0.0",
@@ -16,5 +16,9 @@
     "astro": "^7.5.2",
     "sharp": "^0.35.6",
     "starlight-links-validator": "^0.27.2"
-  }
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
+  },
+  "license": "MIT"
 }
