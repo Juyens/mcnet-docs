@@ -3,7 +3,7 @@ title: The --json report
 description: The JSON every command prints with --json.
 ---
 
-With `--json`, a command prints one report on stdout and nothing else there. During `run`, the server's own output goes to stderr. Usage errors, such as a missing argument, are printed as text.
+Use `--json` in scripts to read a single report from stdout. During `run`, the server's output goes to stderr. Usage errors such as missing arguments still appear as text.
 
 ```json
 {
@@ -20,7 +20,7 @@ With `--json`, a command prints one report on stdout and nothing else there. Dur
       "help": "run mcnet rules sync --server survival"
     }
   ],
-  "data": {}
+  "data": { "servers": ["survival"], "noRule": { "survival": {} } }
 }
 ```
 
@@ -32,7 +32,7 @@ With `--json`, a command prints one report on stdout and nothing else there. Dur
 | `items` | What the command found and did. |
 | `data` | The command's own result. |
 
-## Items
+## Read an item
 
 | Field | Meaning |
 |---|---|
@@ -45,9 +45,9 @@ With `--json`, a command prints one report on stdout and nothing else there. Dur
 
 `server`, `path`, `message` and `help` are left out when they do not apply. All `info` items are included, without `--verbose`.
 
-Compare `code` values, not message text: messages can change.
+Match on `code` in your script because the message text can change.
 
-## data
+## Look up command data
 
 | Command | Fields |
 |---|---|
@@ -64,6 +64,6 @@ Compare `code` values, not message text: messages can change.
 | `validate` | `servers`, `noRule` (files without a rule, by server and then by folder) |
 | `version` | `version`, `os`, `arch` |
 
-Other commands, and a command that stopped with an error, have an empty object.
+Expect an empty object for commands outside this table or if the command stops before producing data. A completed check can still return data alongside errors.
 
 `reason` in `rules explain` is `rule`, `no-rule`, `gitignore`, `jar`, `env` or `internal`.

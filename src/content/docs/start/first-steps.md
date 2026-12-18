@@ -1,15 +1,15 @@
 ---
 title: First steps
-description: Turn a small existing server into a network and run it.
+description: Import a Paper server, choose what goes in Git and run it locally.
 ---
 
-This page takes a small Paper server folder, `old-survival`, and puts it in a new network. The folder holds `paper.jar`, `server.properties`, `eula.txt`, `config/`, one plugin in `plugins/` and its data, a world and logs.
+Stop your Paper server so its files stay consistent during the import. If you don't have one yet, [create a server](/mcnet-docs/guides/create-server/).
 
-To create a server from nothing instead, see [create a server](/mcnet-docs/guides/create-server/).
+This example uses an `old-survival` folder with `paper.jar`, `server.properties`, `eula.txt`, `config/`, LuckPerms and its data in `plugins/`, a world and logs. Your file counts and sizes will vary.
 
-Stop the server before you start.
+## Create a network
 
-## Create the network
+Start in the folder that contains `old-survival`. Create the network, then initialize Git inside it.
 
 ```console
 $ mcnet init my-network
@@ -25,9 +25,7 @@ $ cd my-network
 $ git init
 ```
 
-## Import the server
-
-`--runtime` names the files the server needs to start that are not plugins. A relative path is looked up in the imported folder first.
+## Import your server
 
 ```console
 $ mcnet server import ../old-survival --runtime paper.jar --name survival --minecraft 26.3
@@ -41,11 +39,11 @@ $ mcnet server import ../old-survival --runtime paper.jar --name survival --mine
     Finished 7 changes
 ```
 
-The original folder is not changed.
+mcnet copies the server and leaves the original folder intact. Use `--runtime` for each startup file other than plugins. mcnet looks for relative paths in the source folder first.
 
-## Write the rules
+## Choose what to track
 
-There are no rules yet, so Git ignores every file. `validate` lists what has no rule:
+With empty rules, Git ignores the imported files. Check which files still need a rule.
 
 ```console
 $ mcnet validate
@@ -56,7 +54,7 @@ warning[no-rule]: no rule covers this file
 validation passed with 7 warnings
 ```
 
-Edit `manifests/survival/server.rules.json`:
+In `manifests/survival/server.rules.json`, track the settings and EULA file. Keep the world and logs local.
 
 ```json
 {
@@ -72,7 +70,7 @@ Edit `manifests/survival/server.rules.json`:
 }
 ```
 
-And `manifests/survival/plugins/LuckPerms.json`:
+In `manifests/survival/plugins/LuckPerms.json`, put the rule for the configuration first so the broader rule only ignores the remaining files.
 
 ```json
 {
@@ -85,7 +83,7 @@ And `manifests/survival/plugins/LuckPerms.json`:
 }
 ```
 
-Then regenerate the server's `.gitignore`:
+Regenerate the server's `.gitignore` to apply your rules.
 
 ```console
 $ mcnet rules sync
@@ -93,9 +91,9 @@ $ mcnet rules sync
     Finished 1 change
 ```
 
-## Take the secrets out
+## Keep the RCON password out of Git
 
-`validate` now looks inside the files Git tracks and finds the password in `server.properties`:
+Run validation again. Now that you've selected `server.properties` for Git, mcnet checks it for secrets.
 
 ```console
 $ mcnet validate
@@ -105,13 +103,13 @@ error[secret-plaintext]: possible secret in a file tracked by Git
 ...
 ```
 
-In `server.properties`, replace the value:
+Replace the password in `server.properties` with a placeholder.
 
 ```properties
 rcon.password=${SURVIVAL_RCON_PASSWORD}
 ```
 
-Declare it in `server.rules.json`, next to `rules`:
+Add this entry alongside `rules` in `server.rules.json`.
 
 ```json
 "secrets": [
@@ -119,7 +117,7 @@ Declare it in `server.rules.json`, next to `rules`:
 ]
 ```
 
-Write the real value in `.env`, which Git ignores, and the name in `.env.example`:
+Save your password in the ignored `.env` file. Leave the value blank in `.env.example` so others know which variable to set.
 
 ```sh
 # .env
@@ -129,7 +127,9 @@ SURVIVAL_RCON_PASSWORD=the-real-password
 SURVIVAL_RCON_PASSWORD=
 ```
 
-## Commit and run
+## Commit and start the server
+
+Fix any validation errors before you commit.
 
 ```console
 $ mcnet validate
@@ -138,6 +138,6 @@ $ git commit -m "Add the survival server"
 $ mcnet run --server survival -- java -jar paper.jar nogui
 ```
 
-While the server runs, `server.properties` holds the real password. When it stops, the placeholder is back.
+mcnet fills in the password in `server.properties` while the server runs and restores the placeholder when it stops.
 
-The jars are not in Git. To get them on another machine, give each pin a `url` or [set up a bucket](/mcnet-docs/guides/bucket/). `validate` warns about pins that only this machine has.
+Git skips jars. If `validate` warns that a jar is only available locally, add a `url` to its entry or [set up a bucket](/mcnet-docs/guides/bucket/) so other machines can fetch it.

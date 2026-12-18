@@ -7,6 +7,7 @@ export default defineConfig({
   // Published with GitHub Pages at https://juyens.github.io/mcnet-docs/.
   site: 'https://juyens.github.io',
   base: '/mcnet-docs',
+  redirects: { '/start/what-is-mcnet/': '/mcnet-docs/' },
   integrations: [
     starlight({
       title: 'mcnet',
@@ -21,7 +22,7 @@ export default defineConfig({
         {
           label: 'Getting started',
           items: [
-            { label: 'What mcnet is', slug: 'start/what-is-mcnet' },
+            { label: 'What mcnet is', slug: '' },
             { label: 'Install', slug: 'start/install' },
             { label: 'First steps', slug: 'start/first-steps' },
           ],

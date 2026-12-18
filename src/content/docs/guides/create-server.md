@@ -1,20 +1,20 @@
 ---
 title: Create a server
-description: Add a new server to a network, start it once and write its rules.
+description: Set up a Paper server, track its settings and keep passwords out of Git.
 ---
 
-This guide creates a Paper server called `survival` from nothing. To bring in a server folder you already have, see [import an existing server](/mcnet-docs/guides/import/).
+This guide sets up a new Paper server called `survival`. If you already have a server folder, [import it](/mcnet-docs/guides/import/).
 
-You need a network. If you do not have one yet:
+Start in your network folder. If you need a new network, create one first.
 
 ```sh
 mcnet init my-network
 cd my-network
 ```
 
-## Add the server
+## Add Paper
 
-Download the server jar (here `paper-26.3-277.jar`) and pass it with `--runtime`. Use `--runtime` for every file the server needs to start that is not a plugin. Leave out `--minecraft` for a proxy.
+Download your server jar. This example uses `paper-26.3-277.jar`. Repeat `--runtime` for each startup file other than plugins. For a proxy, omit `--minecraft`.
 
 ```console
 $ mcnet server add survival --runtime ../paper-26.3-277.jar --minecraft 26.3
@@ -26,7 +26,7 @@ $ mcnet server add survival --runtime ../paper-26.3-277.jar --minecraft 26.3
     Finished 5 changes
 ```
 
-`servers/survival/files/` is the server folder: the server runs inside it. `server.json` pins the jar by its SHA-256:
+Your server runs in `servers/survival/files/`. Check `server.json` for the jar's SHA-256 hash. Yours depends on the file you downloaded.
 
 ```json
 {
@@ -44,21 +44,19 @@ $ mcnet server add survival --runtime ../paper-26.3-277.jar --minecraft 26.3
 }
 ```
 
-Jars never go to Git. If the jar has a public download link, add it as `"url"` to its runtime entry, so `mcnet fetch` and `mcnet deploy` can download it on another machine. Otherwise keep it in a [bucket](/mcnet-docs/guides/bucket/).
+Git skips jars. Add a public download link as `"url"` in the runtime entry or [upload the jar to a bucket](/mcnet-docs/guides/bucket/) so `mcnet fetch` and `mcnet deploy` can retrieve it elsewhere.
 
-To start from another server instead, add `--from survival`: the new server gets its plugins, manifests and `git` files.
+To reuse an existing server's plugins, manifests and `git` files, choose a new server name and add `--from survival`.
 
-## Start it once
-
-A new server folder is empty apart from the jar. Start the server once so it writes its files:
+## Generate the server files
 
 ```sh
 mcnet run --server survival -- java -jar paper-26.3-277.jar nogui
 ```
 
-`run` starts the command inside `servers/survival/files/`. Paper stops on the first start until you accept the EULA: set `eula=true` in `eula.txt`, start it again and stop it once the world is generated.
+`run` starts Paper in `servers/survival/files/`. On the first start, Paper stops for the EULA. If you accept it, set `eula=true` in `eula.txt`. Start Paper again and stop it after the world generates.
 
-To start it with a script, put `start.bat` or `start.sh` in `files/`, give it a `git` rule below, and pass it to `run`:
+If you use a startup script, put `start.sh` or `start.bat` in `files/` and add a `git` rule for it.
 
 ```sh
 mcnet run --server survival -- sh start.sh
@@ -66,9 +64,7 @@ mcnet run --server survival -- sh start.sh
 
 On Windows, use `-- cmd /c start.bat`.
 
-## Write the rules
-
-`validate` lists the files no rule covers, grouped by folder:
+## Choose which files to track
 
 ```console
 $ mcnet validate
@@ -82,7 +78,7 @@ warning[no-rule]: no rule covers this file
 ...
 ```
 
-Give every file a destination in `manifests/survival/server.rules.json`. `git` files describe the server and are versioned; `ignore` files belong to the running server, such as worlds, logs and player lists. The first rule that matches a file wins.
+`validate` groups files without rules by folder. Edit `manifests/survival/server.rules.json` to cover your files. Use `git` for settings and `ignore` for worlds, logs and player lists. The first matching rule wins.
 
 ```json
 {
@@ -100,7 +96,7 @@ Give every file a destination in `manifests/survival/server.rules.json`. `git` f
 }
 ```
 
-After editing rules by hand, regenerate the server's `.gitignore`:
+Regenerate the server's `.gitignore` after editing the rules.
 
 ```console
 $ mcnet rules sync
@@ -108,7 +104,7 @@ $ mcnet rules sync
     Finished 1 change
 ```
 
-To see which rule decides a file:
+Check a path to see which rule applies.
 
 ```console
 $ mcnet rules explain world/level.dat --server survival
@@ -116,17 +112,17 @@ world/level.dat: ignore
   rule world/** in manifests/survival/server.rules.json (rule 7)
 ```
 
-See [rules](/mcnet-docs/concepts/rules/) for the patterns.
+Here, rule 7 keeps the world out of Git. See [patterns](/mcnet-docs/concepts/rules/#patterns) to adapt these rules.
 
-## Keep secrets out
+## Protect passwords
 
-If a `git` file holds a password, replace the value with a placeholder and declare it. In `server.properties`:
+Replace any password in a `git` file with a placeholder. For example, edit `server.properties`.
 
 ```properties
 rcon.password=${SURVIVAL_RCON_PASSWORD}
 ```
 
-In `manifests/survival/server.rules.json`, next to `rules`:
+Declare the variable alongside `rules` in `manifests/survival/server.rules.json`.
 
 ```json
 "secrets": [
@@ -134,9 +130,11 @@ In `manifests/survival/server.rules.json`, next to `rules`:
 ]
 ```
 
-Put the real value in `.env` and the name alone in `.env.example`. `mcnet run` writes the value while the server runs and puts the placeholder back when it stops. See [secrets](/mcnet-docs/concepts/secrets/).
+Put the value in `.env` and only the name in `.env.example`. [mcnet run](/mcnet-docs/concepts/secrets/) fills in the password at startup and restores the placeholder at shutdown.
 
-## Commit
+## Commit your settings
+
+If you just created the network, initialize Git in its root first. Fix validation errors before committing.
 
 ```sh
 mcnet validate
@@ -144,6 +142,4 @@ git add -A
 git commit -m "Add the survival server"
 ```
 
-Git takes `server.json`, the manifest, the `.gitignore` and the `git` files. The jar, the world and the logs stay out.
-
-Next: [add plugins](/mcnet-docs/guides/plugins/).
+Git includes `server.json`, the manifest, `.gitignore` and the files you selected. The jar, world and logs stay local. You can now [add plugins](/mcnet-docs/guides/plugins/).

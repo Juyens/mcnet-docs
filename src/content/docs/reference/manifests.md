@@ -3,7 +3,7 @@ title: Manifests
 description: The format of server.rules.json and plugin manifests.
 ---
 
-`manifests/<server>/server.rules.json` holds the rules and secrets of the server itself. `manifests/<server>/plugins/<name>.json` holds those of one plugin. Both have the same format.
+Use `manifests/<server>/server.rules.json` for server settings and `manifests/<server>/plugins/<name>.json` for each plugin. Both use the same fields. This example tracks `server.properties`, ignores world data and declares the RCON password.
 
 ```json
 {
@@ -26,7 +26,7 @@ description: The format of server.rules.json and plugin manifests.
 | `rules` | yes | [Rules](/mcnet-docs/concepts/rules/), in order. Can be empty. |
 | `secrets` | no | [Secrets](/mcnet-docs/concepts/secrets/). |
 
-## Rules
+## Choose files with rules
 
 | Field | Required | Meaning |
 |---|---|---|
@@ -34,7 +34,7 @@ description: The format of server.rules.json and plugin manifests.
 | `to` | yes | `git` or `ignore`. |
 | `note` | no | Free text. `rules explain` shows it. |
 
-## Secrets
+## Declare secrets
 
 | Field | Required | Meaning |
 |---|---|---|
@@ -42,4 +42,4 @@ description: The format of server.rules.json and plugin manifests.
 | `key` | yes | The key in the file, with dots for nesting. |
 | `env` | yes | Uppercase variable name, not starting with `MCNET_`. |
 
-Unknown fields are errors. So is the same key of the same file declared twice.
+Use only the fields listed here. mcnet rejects duplicate declarations for the same file and key.

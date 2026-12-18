@@ -1,25 +1,25 @@
 ---
 title: Commands
-description: Every command and flag.
+description: Look up command syntax, options and defaults.
 ---
 
 ## Global options
 
-These apply to every command.
+Use these options across commands. For a preview, add `--dry-run` before making changes.
 
 | Option | Meaning |
 |---|---|
-| `--network <folder>` | The network. By default, the closest one above the current folder. Not for `deploy`. |
-| `--env <file>` | The `.env` to read. By default, the network's. |
+| `--network <folder>` | Select a network. By default, mcnet searches the current folder and its parents. For `deploy`, pass the source directly. |
+| `--env <file>` | Read this file instead of the network's `.env`. |
 | `--dry-run` | Show the changes without making them. |
 | `--json` | Print one [JSON report](/mcnet-docs/reference/json-report/) on stdout. |
 | `-q`, `--quiet` | Show only errors. |
-| `-v`, `--verbose` | Also show `info` items. Not with `--quiet`. |
+| `-v`, `--verbose` | Include `info` items and full lists. Omit `--quiet`. |
 | `--color <auto\|always\|never>` | When to color the output. `auto` by default. |
 | `--version` | Show the version. |
 | `-h`, `--help` | Show help, for mcnet or a command. |
 
-Commands that delete ask for confirmation in a terminal. Without a terminal, or with `--json`, they fail unless you pass `--yes`.
+For deletions, confirm the prompt in your terminal. In scripts without a terminal or with `--json`, pass `--yes` to confirm.
 
 ## init
 
@@ -27,7 +27,7 @@ Commands that delete ask for confirmation in a terminal. Without a terminal, or 
 mcnet init [folder]
 ```
 
-Creates the folders, schemas, `.gitignore`, `.gitattributes` and `.env.example` of a network, in the current folder by default. Safe to run again.
+Create a network in the current folder or the folder you specify. Running this again refreshes the schemas and keeps your existing `.gitignore`, `.gitattributes` and `.env.example`.
 
 ## server add
 
@@ -37,7 +37,7 @@ mcnet server add <name> --runtime <file>... [--minecraft <version>] [--from <ser
 
 | Option | Meaning |
 |---|---|
-| `--runtime <file>` | A file the server needs to start that is not a plugin. Required, repeatable. It is copied into `files/` and pinned. |
+| `--runtime <file>` | Supply at least one startup file. Repeat for additional files. mcnet copies each into `files/` and pins it. Add plugins separately. |
 | `--minecraft <version>` | The Minecraft version. Leave it out for a proxy. |
 | `--from <server>` | Copy that server's plugins, manifests and `git` files. Its Minecraft version is used unless you give one. |
 
@@ -47,7 +47,7 @@ mcnet server add <name> --runtime <file>... [--minecraft <version>] [--from <ser
 mcnet server import <folder> --runtime <file>... [--name <name>] [--minecraft <version>]
 ```
 
-Copies a server folder into the network, pins its runtime files and plugin jars and writes empty manifests. The name defaults to the folder's. See [import a server](/mcnet-docs/guides/import/).
+[Import a server](/mcnet-docs/guides/import/) to copy its folder, pin startup files and plugins, and create empty manifests. The folder name becomes the server name unless you specify `--name`.
 
 ## server remove
 
@@ -55,7 +55,7 @@ Copies a server folder into the network, pins its runtime files and plugin jars 
 mcnet server remove <name> [--yes]
 ```
 
-Deletes `servers/<name>/` and `manifests/<name>/`, after confirmation. Refuses a running server.
+Stop the server first. Once you confirm, mcnet deletes `servers/<name>/` and `manifests/<name>/`, including world data.
 
 ## plugin add, plugin update
 
@@ -68,10 +68,10 @@ mcnet plugin update <jar | modrinth:<project>[@<version>]> --server <name> [opti
 |---|---|
 | `--server <name>` | Required. |
 | `--name <name>` | The plugin name, for a jar without a descriptor. |
-| `--version <version>` | The version, for a jar without a descriptor. |
+| `--version <version>` | Supply the version if the jar doesn't specify one. |
 | `--loader <loader>` | The Modrinth loader, such as `paper` or `velocity`. Required with `modrinth:`, not allowed with a file. |
 
-`add` pins a new plugin and creates its manifest, or keeps one already there. `update` replaces the jar of a pinned plugin and leaves the manifest.
+Use `add` to pin a plugin. It creates a manifest only if one doesn't exist. Use `update` to replace the jar and keep the manifest.
 
 ## plugin remove
 
@@ -79,7 +79,7 @@ mcnet plugin update <jar | modrinth:<project>[@<version>]> --server <name> [opti
 mcnet plugin remove <name> --server <name> [--yes]
 ```
 
-Removes the pin, the jar, the manifest and the files its rules own, after confirmation. The name is compared without case.
+Enter the plugin name in any case. Once you confirm, mcnet removes the pin, jar, manifest and files controlled by its rules, including data.
 
 ## rules sync
 
@@ -87,7 +87,7 @@ Removes the pin, the jar, the manifest and the files its rules own, after confir
 mcnet rules sync [--server <name> | --all]
 ```
 
-Regenerates each server's `.gitignore`. Without `--server` it takes every server, as `--all` does.
+Rebuild `.gitignore` for one server with `--server`. The default is `--all`.
 
 ## rules explain
 
@@ -95,7 +95,7 @@ Regenerates each server's `.gitignore`. Without `--server` it takes every server
 mcnet rules explain <path> --server <name>
 ```
 
-Says which rule, from which manifest, decides a path relative to `files/`. A path starting with `servers/<name>/files/` is accepted too.
+Find the matching rule and manifest. Give a path relative to `files/` or include the `servers/<name>/files/` prefix.
 
 ## run
 
@@ -108,7 +108,7 @@ mcnet run --server <name> [--allow-missing] [--force] -- <command>...
 | `--allow-missing` | Start even if pinned files are missing or differ from their pin. |
 | `--force` | Start even if a world's `session.lock` is held. |
 
-See [secrets and run](/mcnet-docs/concepts/secrets/).
+Start your command in `files/` with [secrets filled in](/mcnet-docs/concepts/secrets/).
 
 ## check
 
@@ -116,7 +116,7 @@ See [secrets and run](/mcnet-docs/concepts/secrets/).
 mcnet check [--write]
 ```
 
-Checks that the bucket can be listed. `--write` also stores, reads and deletes a test object.
+Test list access to the bucket. Add `--write` to store, read and delete a test object.
 
 ## upload
 
@@ -126,8 +126,8 @@ mcnet upload [--server <name> | --all] [--force | --skip]
 
 | Option | Meaning |
 |---|---|
-| `--force` | Upload again what the bucket already has. |
-| `--skip` | Leave out, with a warning, jars that are missing or changed, instead of uploading nothing. |
+| `--force` | Upload jars even if the bucket already has them. |
+| `--skip` | Warn about missing or changed jars and upload the rest. By default, either problem stops the upload. |
 
 ## fetch
 
@@ -135,7 +135,7 @@ mcnet upload [--server <name> | --all] [--force | --skip]
 mcnet fetch [--server <name> | --all] [--force]
 ```
 
-Puts missing or changed pinned files in place, from a local copy, the bucket or the `url`. `--force` writes even while a server is running.
+Restore missing or changed files from a local copy, the bucket or the `url`. Use `--force` to write while the server runs.
 
 ## prune
 
@@ -143,7 +143,7 @@ Puts missing or changed pinned files in place, from a local copy, the bucket or 
 mcnet prune [--min-age <days>] [--yes]
 ```
 
-Deletes from the bucket the jars no server pins, after confirmation. `--min-age` defaults to 1.
+Confirm to delete jars that no server pins. By default, mcnet keeps uploads less than one day old.
 
 ## deploy
 
@@ -166,7 +166,7 @@ See [deploy](/mcnet-docs/concepts/deploy/).
 mcnet validate [--server <name> | --all] [--bucket]
 ```
 
-Checks the network without changing it. With `--server` it skips the checks of the whole network, such as the root `.gitignore`. `--bucket` requires every pinned jar to be in the bucket.
+Check the network without changing files. Use `--server` to skip network-wide checks such as the root `.gitignore`. Add `--bucket` to require a copy of every pinned jar in the bucket.
 
 ## version
 
@@ -174,4 +174,4 @@ Checks the network without changing it. With `--server` it skips the checks of t
 mcnet version
 ```
 
-Prints the version, operating system and architecture.
+Check which version, operating system and architecture you're running.

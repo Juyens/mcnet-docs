@@ -1,35 +1,29 @@
 ---
 title: Deploy
-description: Building servers for production.
+description: Prepare a local folder for each production server.
 ---
-
-`deploy` builds the servers you ask for into a folder, ready to start:
 
 ```sh
 mcnet deploy . --server survival --to /srv/minecraft
 ```
 
-Each server goes to `<to>/<server>/`.
+This builds `survival` in `/srv/minecraft/survival/`. Each server gets its own `<to>/<server>/` folder.
 
-## The source
+## Choose a source
 
-The first argument is a network folder or a Git URL.
+- Pass a network folder to use the files as they are. If you have uncommitted changes, mcnet includes them and warns you with `uncommitted`.
+- Pass a Git URL to clone the latest commit into a temporary folder. Use `--ref <ref>` with a URL to select a branch or tag. Git won't prompt, so configure a deploy key or credential helper. mcnet rejects URLs containing credentials.
 
-- A folder is used as it is, uncommitted changes included, which `deploy` reports with an `uncommitted` warning.
-- A URL is cloned, only the latest commit, to a temporary folder. `--ref <ref>` picks a branch or tag; it only applies to a URL. Git never prompts: access comes from a deploy key or a credential helper. A URL that holds credentials is refused.
+## Check what gets deployed
 
-## What ends up in the target
+mcnet copies files selected by `git` rules and adds the pinned jars. It leaves out `manifests/` and `server.json`.
 
-Only the files a `git` rule decides, and the pinned jars. Nothing from `manifests/` and not `server.json`. Declared secrets are written with their real values, taken from the network's `.env` or the file given with `--env`, overridden by the environment. Only the variables of the deployed servers are needed.
+The deployed files contain real secret values. Supply only the variables for the servers you select, using the network's `.env` or `--env`. Environment variables take precedence.
 
-## Safety
+## Update an existing server
 
-Every check runs before anything is written. A new folder is built aside and moved into place when complete.
+Use `--dry-run` to run checks and retrieve jars without writing to the target. mcnet checks the deployment before writing and builds a new server folder separately before moving it into place.
 
-The target must be empty or not exist. With `--overwrite`, `deploy` writes over it:
+By default, the target must be empty or absent. Stop the server before using `--overwrite` on a populated folder. mcnet refuses to overwrite a server while a world holds `session.lock`.
 
-- only files that differ are written, and nothing is deleted;
-- another jar of a pinned plugin in `plugins/` is moved to `plugins/.old/`;
-- a server that is running, with a world's `session.lock` held, is refused.
-
-`--dry-run` gets the jars but writes nothing.
+With `--overwrite`, mcnet writes only changed files and deletes nothing. If `plugins/` contains another jar for a pinned plugin, mcnet moves it to `plugins/.old/`.

@@ -1,9 +1,9 @@
 ---
 title: The network repository
-description: The folders of a network and what goes in Git.
+description: Find server files, manifests and settings in your network.
 ---
 
-A network is a folder, normally a Git repository, with this layout:
+A network is a folder you usually keep in Git. Here's where to find the files for a server called `survival`.
 
 ```
 my-network/
@@ -26,23 +26,20 @@ my-network/
             └── .gitignore    generated from the rules
 ```
 
-- `server.json` pins the runtime files and plugin jars of a server. See [its format](/mcnet-docs/reference/server-json/).
-- `files/` is the folder the server runs in.
-- `manifests/` says which files of `files/` go to Git and which values are secret. See [manifests](/mcnet-docs/reference/manifests/).
-- `schema/` holds JSON schemas for editors. The presence of `schema/server.schema.json` is what marks the root of a network.
+- Start the server in `files/`. Its [server.json](/mcnet-docs/reference/server-json/) records the exact startup files and plugin jars it needs.
+- Edit [manifests](/mcnet-docs/reference/manifests/) under `manifests/` to choose which files to track and which values to keep secret.
+- Use the JSON schemas in `schema/` for editor support. mcnet identifies the network root by `schema/server.schema.json`.
 
-## Finding the network
+## Select a network
 
-Commands look for the network in the current folder and then in its parents. `--network <folder>` names it instead. `deploy` takes it as its first argument.
+mcnet checks your current folder, then each parent folder. Use `--network <folder>` to select another network. For `deploy`, supply the source as the first argument.
 
-## What `init` writes
+## Initialize a folder
 
-`mcnet init [folder]` creates the folders, the schemas, a root `.gitignore` that ignores `.env` and `*.jar`, a `.gitattributes` with `* -text` so Git never converts line endings, and `.env.example`. Running it again keeps your files and refreshes the schemas.
+`mcnet init [folder]` creates the folders, schemas and `.env.example`. The root `.gitignore` excludes `.env` and `*.jar`. The `* -text` setting in `.gitattributes` keeps Git from changing line endings.
 
-## Server names
+Run `init` again to refresh the schemas while keeping your other files. Use `--dry-run` to preview changes with any command that writes files.
 
-A server name is up to 32 lowercase letters, digits, `-` and `_`, starting with a letter or digit. It is also the name of the folders under `servers/` and `manifests/`.
+## Name a server
 
-## Changes
-
-Every command that writes accepts `--dry-run`, which shows the changes without making them.
+Use up to 32 lowercase letters, digits, hyphens or underscores. Start with a letter or digit. mcnet uses this name for both folders under `servers/` and `manifests/`.
