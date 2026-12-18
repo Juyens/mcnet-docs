@@ -3,6 +3,8 @@ title: server.json
 description: The format of servers/<server>/server.json.
 ---
 
+Open `servers/<server>/server.json` to check which files mcnet expects. Each SHA-256 hash identifies the exact file to fetch. The URL and hashes below are examples.
+
 ```json
 {
   "$schema": "../../schema/server.schema.json",
@@ -37,7 +39,7 @@ description: The format of servers/<server>/server.json.
 | `runtime` | yes | Pinned files the server needs that are not plugins. Can be empty. |
 | `plugins` | yes | Pinned plugin jars. Can be empty. |
 
-Each `runtime` entry:
+## Startup files (`runtime`)
 
 | Field | Required | Meaning |
 |---|---|---|
@@ -46,7 +48,7 @@ Each `runtime` entry:
 | `sha256` | yes | SHA-256 of the file, 64 hex digits. |
 | `url` | no | Public `http` or `https` download of the file. |
 
-Each `plugins` entry:
+## Plugin jars (`plugins`)
 
 | Field | Required | Meaning |
 |---|---|---|
@@ -56,4 +58,4 @@ Each `plugins` entry:
 | `sha256` | yes | SHA-256 of the jar. |
 | `url` | no | Public download of the jar. |
 
-Unknown fields are errors. So are two plugins with the same name or two pins of the same file, compared without case.
+Use only the fields listed here. mcnet ignores case when checking for duplicate plugin names and file paths. Each must be unique.

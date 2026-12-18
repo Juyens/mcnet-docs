@@ -1,44 +1,40 @@
 ---
 title: Import an existing server
-description: Bring a server folder that already runs into a network.
+description: Copy a working server into your network and choose what to commit.
 ---
 
-Stop the server first, so the copy is consistent.
+Stop the server so its files won't change during the copy. Keep the source folder separate from the network and remove any links from the copy you plan to import. mcnet rejects links and overlapping folders.
 
-## Import
+## Copy the server
 
-From inside the network:
+Run this inside your network. Add `--dry-run` to preview the import.
 
 ```sh
 mcnet server import ../old-survival --runtime paper.jar --name survival --minecraft 26.3
 ```
 
-- `--runtime` names each file the server needs to start that is not a plugin. Repeat it for more than one. A relative path is looked up in the imported folder first, and the file must be inside that folder.
-- `--name` is the server name. Without it, the folder name is used.
-- `--minecraft` is the Minecraft version. Leave it out for a proxy.
+- Repeat `--runtime` for each startup file other than plugins. Each file must be inside the source folder. mcnet checks there first for relative paths.
+- Use `--name` to override the folder name.
+- Set `--minecraft` to the Minecraft version. Omit it for a proxy.
 
-Add `--dry-run` to see what would happen.
+mcnet leaves the original intact. It copies the files, including worlds and logs, to `servers/<name>/files/`, skipping `.gitignore` and its own temporary files.
 
-The import:
+It pins the startup files and every jar directly under `plugins/`. It reads each plugin's name and version from `plugin.yml`, `paper-plugin.yml` or `velocity-plugin.json`. If it can't identify a plugin, the import fails.
 
-- copies every file, worlds and logs included, into `servers/<name>/files/`, except `.gitignore` and mcnet's temporary files;
-- pins the runtime files and every jar directly in `plugins/`, taking each plugin's name and version from its `plugin.yml`, `paper-plugin.yml` or `velocity-plugin.json`;
-- creates an empty manifest for the server and for each plugin.
+## Review the files before committing
 
-It does not change the original folder. It refuses a folder with links, a folder that overlaps the network, and a plugin jar it cannot identify.
+The server and each plugin start with an empty manifest.
 
-## Then
+1. Run `mcnet validate` to find files without rules.
+2. Add [rules](/mcnet-docs/concepts/rules/) for files or folders in the manifests and run `mcnet rules sync`.
+3. Run `mcnet validate` again. For each `secret-plaintext` finding, [declare the secret](/mcnet-docs/concepts/secrets/) and replace its value with a placeholder.
+4. Review `git status` and commit your changes.
+5. [Upload jars to a bucket](/mcnet-docs/guides/bucket/) or add a `url` to each pin so other machines can fetch them.
 
-1. Run `mcnet validate`. It lists the files without a rule.
-2. Write [rules](/mcnet-docs/concepts/rules/) in the manifests, one per folder or file, and run `mcnet rules sync`.
-3. Run `mcnet validate` again. Declare each `secret-plaintext` it finds as a [secret](/mcnet-docs/concepts/secrets/).
-4. Check what Git would commit with `git status`, then commit.
-5. Make the jars available to other machines: [upload them to a bucket](/mcnet-docs/guides/bucket/), or give each pin a `url`.
-
-## Another server like this one
-
-`server add` with `--from` creates a new server with the other one's plugins, manifests and `git` files:
+## Reuse this configuration
 
 ```sh
 mcnet server add creative --runtime paper.jar --from survival
 ```
+
+With `--from`, `creative` gets the plugins, manifests and `git` files from `survival`. Supply the path to your own runtime jar.

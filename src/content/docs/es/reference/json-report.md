@@ -1,0 +1,69 @@
+---
+title: El informe de --json
+description: Interpreta el informe JSON que genera cada comando.
+---
+
+Usa `--json` en tus scripts para leer un único informe en la salida estándar. Con `run`, la salida del servidor se dirige a la salida de error estándar. Los errores de uso, como la falta de un argumento, siguen apareciendo en texto plano.
+
+```json
+{
+  "command": "validate",
+  "ok": false,
+  "dryRun": false,
+  "items": [
+    {
+      "level": "error",
+      "code": "gitignore-stale",
+      "server": "survival",
+      "path": "servers/survival/files/.gitignore",
+      "message": "the .gitignore does not match the rules",
+      "help": "run mcnet rules sync --server survival"
+    }
+  ],
+  "data": { "servers": ["survival"], "noRule": { "survival": {} } }
+}
+```
+
+| Campo | Significado |
+|---|---|
+| `command` | Comando ejecutado, como `validate` o `plugin add`. |
+| `ok` | `true` si ningún elemento indica un error. |
+| `dryRun` | `true` si solo se planearon los cambios. |
+| `items` | Hallazgos y acciones del comando. |
+| `data` | Resultado específico del comando. |
+
+## Interpretar un elemento
+
+| Campo | Significado |
+|---|---|
+| `level` | `error`, `warning`, `info` o `change`. |
+| `code` | [Código estable](/mcnet-docs/es/reference/codes/). |
+| `server` | Servidor al que se refiere el elemento, si corresponde. |
+| `path` | Archivo o carpeta, con `/` como separador. |
+| `message` | Qué ocurrió. |
+| `help` | Cómo resolverlo. |
+
+mcnet omite `server`, `path`, `message` y `help` cuando no corresponden. Incluye todos los elementos `info` incluso sin `--verbose`.
+
+En tus scripts, compara el campo `code` porque el texto del mensaje puede cambiar.
+
+## Consultar los datos de cada comando
+
+| Comando | Campos |
+|---|---|
+| `init` | `root` |
+| `server import` | `server`, `files`, `plugins` (cantidad) |
+| `plugin add`, `update`, `remove` | `server`, `plugin`, `version`, `path`, `sha256`, `url`, `previous` (`version`, `path`, `sha256` o `null`) |
+| `rules sync` | `servers` |
+| `rules explain` | `server`, `path`, `destination`, `reason` y, si se aplicó una regla, `rule`, `manifest`, `owner`, `position` |
+| `run` | `server`, `command`, `exitCode` (`null` si el servidor no se ejecutó) |
+| `check` | `bucket`, `jars` (objetos del bucket), `write` (`true` o `null` si no se solicitó la prueba) |
+| `upload` | `uploaded` (hashes), `present` (cantidad) |
+| `prune` | `deleted` (hashes), `bytes`, `young` (cantidad) |
+| `deploy` | `source`, `to`, `servers` (cada elemento incluye `server`, `target`, `files`, `jars`, `secrets`, `moved`) |
+| `validate` | `servers`, `noRule` (archivos sin regla agrupados por servidor y luego por carpeta) |
+| `version` | `version`, `os`, `arch` |
+
+Si el comando no aparece en la tabla o se detuvo antes de generar datos, `data` contiene un objeto vacío. Una comprobación que terminó puede devolver datos aunque haya detectado errores.
+
+En `rules explain`, `reason` puede ser `rule`, `no-rule`, `gitignore`, `jar`, `env` o `internal`.
