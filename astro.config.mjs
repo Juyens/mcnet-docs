@@ -39,6 +39,7 @@ export default defineConfig({
         {
           label: 'Guides',
           items: [
+            { label: 'Create a server', slug: 'guides/create-server' },
             { label: 'Import an existing server', slug: 'guides/import' },
             { label: 'Add plugins', slug: 'guides/plugins' },
             { label: 'Set up the bucket', slug: 'guides/bucket' },
