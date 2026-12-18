@@ -37,7 +37,7 @@ With `--json`, a command prints one report on stdout and nothing else there. Dur
 | Field | Meaning |
 |---|---|
 | `level` | `error`, `warning`, `info` or `change`. |
-| `code` | A [stable code](/reference/codes/). |
+| `code` | A [stable code](/mcnet-docs/reference/codes/). |
 | `server` | The server, when the item is about one. |
 | `path` | The file or folder, with `/` separators. |
 | `message` | What happened. |

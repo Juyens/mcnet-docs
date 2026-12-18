@@ -4,6 +4,9 @@ import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 
 export default defineConfig({
+  // Published with GitHub Pages at https://juyens.github.io/mcnet-docs/.
+  site: 'https://juyens.github.io',
+  base: '/mcnet-docs',
   integrations: [
     starlight({
       title: 'mcnet',

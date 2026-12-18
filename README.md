@@ -1,6 +1,6 @@
 # mcnet-docs
 
-Documentation site for [mcnet](https://github.com/Juyens/mcnet), built with Astro Starlight.
+Documentation site for [mcnet](https://github.com/Juyens/mcnet), built with Astro Starlight and published at https://juyens.github.io/mcnet-docs/.
 
 ```sh
 npm ci

@@ -12,7 +12,7 @@ These apply to every command.
 | `--network <folder>` | The network. By default, the closest one above the current folder. Not for `deploy`. |
 | `--env <file>` | The `.env` to read. By default, the network's. |
 | `--dry-run` | Show the changes without making them. |
-| `--json` | Print one [JSON report](/reference/json-report/) on stdout. |
+| `--json` | Print one [JSON report](/mcnet-docs/reference/json-report/) on stdout. |
 | `-q`, `--quiet` | Show only errors. |
 | `-v`, `--verbose` | Also show `info` items. Not with `--quiet`. |
 | `--color <auto\|always\|never>` | When to color the output. `auto` by default. |
@@ -47,7 +47,7 @@ mcnet server add <name> --runtime <file>... [--minecraft <version>] [--from <ser
 mcnet server import <folder> --runtime <file>... [--name <name>] [--minecraft <version>]
 ```
 
-Copies a server folder into the network, pins its runtime files and plugin jars and writes empty manifests. The name defaults to the folder's. See [import a server](/guides/import/).
+Copies a server folder into the network, pins its runtime files and plugin jars and writes empty manifests. The name defaults to the folder's. See [import a server](/mcnet-docs/guides/import/).
 
 ## server remove
 
@@ -108,7 +108,7 @@ mcnet run --server <name> [--allow-missing] [--force] -- <command>...
 | `--allow-missing` | Start even if pinned files are missing or differ from their pin. |
 | `--force` | Start even if a world's `session.lock` is held. |
 
-See [secrets and run](/concepts/secrets/).
+See [secrets and run](/mcnet-docs/concepts/secrets/).
 
 ## check
 
@@ -158,7 +158,7 @@ mcnet deploy <folder | git-url> --server <name>... --to <folder> [--ref <ref>] [
 | `--ref <ref>` | A branch or tag, only for a Git URL. |
 | `--overwrite` | Write over a folder that is not empty. |
 
-See [deploy](/concepts/deploy/).
+See [deploy](/mcnet-docs/concepts/deploy/).
 
 ## validate
 
