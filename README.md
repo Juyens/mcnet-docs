@@ -7,3 +7,7 @@ npm ci
 npm run dev     # local preview
 npm run build   # builds the site and checks its links
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE).
