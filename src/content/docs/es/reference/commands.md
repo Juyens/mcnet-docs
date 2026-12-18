@@ -1,0 +1,177 @@
+---
+title: Comandos
+description: Consulta la sintaxis, las opciones y los valores predeterminados de cada comando.
+---
+
+## Opciones globales
+
+Puedes usar estas opciones con distintos comandos. Agrega `--dry-run` para revisar los cambios antes de aplicarlos.
+
+| Opción | Uso |
+|---|---|
+| `--network <folder>` | Elige una red. Por defecto, mcnet busca en la carpeta actual y en las superiores. Con `deploy`, indica el origen directamente. |
+| `--env <file>` | Lee este archivo en lugar del `.env` de la red. |
+| `--dry-run` | Muestra los cambios sin aplicarlos. |
+| `--json` | Escribe un solo [informe JSON](/mcnet-docs/es/reference/json-report/) en la salida estándar. |
+| `-q`, `--quiet` | Muestra solo los errores. |
+| `-v`, `--verbose` | Incluye los elementos `info` y las listas completas. Omite `--quiet`. |
+| `--color <auto\|always\|never>` | Controla cuándo usar colores. El valor predeterminado es `auto`. |
+| `--version` | Muestra la versión. |
+| `-h`, `--help` | Muestra la ayuda de mcnet o de un comando. |
+
+Confirma las eliminaciones en la terminal. Si no hay terminal o usas `--json`, debes confirmar con `--yes`.
+
+## init
+
+```
+mcnet init [folder]
+```
+
+Crea una red en la carpeta actual o en la que indiques. Si repites el comando, mcnet actualiza los esquemas y conserva tus archivos `.gitignore`, `.gitattributes` y `.env.example`.
+
+## server add
+
+```
+mcnet server add <name> --runtime <file>... [--minecraft <version>] [--from <server>]
+```
+
+| Opción | Uso |
+|---|---|
+| `--runtime <file>` | Indica al menos un archivo de inicio. Repite la opción para agregar más. mcnet copia cada archivo a `files/` y registra su hash. Agrega los plugins por separado. |
+| `--minecraft <version>` | Versión de Minecraft. Omítela para un proxy. |
+| `--from <server>` | Copia los plugins, los manifiestos y los archivos `git` de otro servidor. Hereda su versión de Minecraft a menos que indiques otra. |
+
+## server import
+
+```
+mcnet server import <folder> --runtime <file>... [--name <name>] [--minecraft <version>]
+```
+
+[Importa un servidor](/mcnet-docs/es/guides/import/) para copiar su carpeta, registrar los archivos de inicio y los plugins, y crear manifiestos vacíos. El servidor toma el nombre de la carpeta a menos que uses `--name`.
+
+## server remove
+
+```
+mcnet server remove <name> [--yes]
+```
+
+Detén el servidor primero. Al confirmar, mcnet borra `servers/<name>/` y `manifests/<name>/`, incluidos los datos de los mundos.
+
+## plugin add, plugin update
+
+```
+mcnet plugin add <jar | modrinth:<project>[@<version>]> --server <name> [options]
+mcnet plugin update <jar | modrinth:<project>[@<version>]> --server <name> [options]
+```
+
+| Opción | Uso |
+|---|---|
+| `--server <name>` | Nombre del servidor. Es obligatorio. |
+| `--name <name>` | Nombre del plugin si el jar no tiene descriptor. |
+| `--version <version>` | Versión del plugin si el jar no la indica. |
+| `--loader <loader>` | Plataforma de Modrinth, como `paper` o `velocity`. Es obligatoria con `modrinth:` y no se admite con archivos locales. |
+
+Usa `add` para registrar un plugin. Solo crea el manifiesto si aún no existe. Usa `update` para reemplazar el jar y conservar el manifiesto.
+
+## plugin remove
+
+```
+mcnet plugin remove <name> --server <name> [--yes]
+```
+
+Puedes escribir el nombre del plugin en mayúsculas o minúsculas. Al confirmar, mcnet elimina la entrada, el jar, el manifiesto y los archivos que controlan sus reglas, incluidos los datos.
+
+## rules sync
+
+```
+mcnet rules sync [--server <name> | --all]
+```
+
+Vuelve a generar el `.gitignore` de un servidor con `--server`. Por defecto se aplica a todos (`--all`).
+
+## rules explain
+
+```
+mcnet rules explain <path> --server <name>
+```
+
+Consulta la regla y el manifiesto que se aplican a una ruta. Usa una ruta relativa a `files/` o incluye el prefijo `servers/<name>/files/`.
+
+## run
+
+```
+mcnet run --server <name> [--allow-missing] [--force] -- <command>...
+```
+
+| Opción | Uso |
+|---|---|
+| `--allow-missing` | Inicia el servidor aunque falten archivos registrados o sus hashes no coincidan. |
+| `--force` | Inicia el servidor aunque un mundo mantenga bloqueado `session.lock`. |
+
+Ejecuta tu comando en `files/` con [los secretos ya incorporados](/mcnet-docs/es/concepts/secrets/).
+
+## check
+
+```
+mcnet check [--write]
+```
+
+Comprueba si puedes listar el contenido del bucket. Agrega `--write` para guardar, leer y eliminar un objeto de prueba.
+
+## upload
+
+```
+mcnet upload [--server <name> | --all] [--force | --skip]
+```
+
+| Opción | Uso |
+|---|---|
+| `--force` | Sube los archivos aunque ya estén en el bucket. |
+| `--skip` | Omite los archivos que faltan o cambiaron, muestra una advertencia y sube el resto. Por defecto, cualquiera de estos problemas detiene la operación. |
+
+## fetch
+
+```
+mcnet fetch [--server <name> | --all] [--force]
+```
+
+Recupera los archivos que faltan o cambiaron desde una copia local, el bucket o la `url`. Usa `--force` para escribir con el servidor en marcha.
+
+## prune
+
+```
+mcnet prune [--min-age <days>] [--yes]
+```
+
+Confirma para borrar los archivos jar que ningún servidor usa. Por defecto, mcnet conserva los que subiste hace menos de un día.
+
+## deploy
+
+```
+mcnet deploy <folder | git-url> --server <name>... --to <folder> [--ref <ref>] [--overwrite]
+```
+
+| Opción | Uso |
+|---|---|
+| `--server <name>` | Obligatoria. Repítela para elegir varios servidores. |
+| `--to <folder>` | Obligatoria. Cada servidor se guarda en `<folder>/<server>/`. |
+| `--ref <ref>` | Rama o etiqueta. Solo se admite con una URL de Git. |
+| `--overwrite` | Permite escribir en una carpeta que ya contiene archivos. |
+
+Consulta cómo funciona el [despliegue](/mcnet-docs/es/concepts/deploy/).
+
+## validate
+
+```
+mcnet validate [--server <name> | --all] [--bucket]
+```
+
+Revisa la red sin modificar archivos. Usa `--server` para omitir las comprobaciones generales de la red, como la del `.gitignore` de la raíz. Agrega `--bucket` para exigir una copia de cada jar registrado en el bucket.
+
+## version
+
+```
+mcnet version
+```
+
+Consulta la versión, el sistema operativo y la arquitectura.
