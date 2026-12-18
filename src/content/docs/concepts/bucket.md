@@ -25,4 +25,4 @@ The bucket is optional. Without it, `fetch` and `deploy` use local copies and UR
 - `mcnet prune` deletes the jars no server pins, after confirmation. It keeps jars uploaded less than `--min-age` days ago (1 by default), because another machine may have pinned them in a commit you have not pulled. It refuses to run if a server cannot be read or if nothing is pinned.
 - `mcnet validate --bucket` also requires every pinned jar to be in the bucket.
 
-See [set up the bucket](/guides/bucket/).
+See [set up the bucket](/mcnet-docs/guides/bucket/).

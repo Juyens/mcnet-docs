@@ -138,4 +138,4 @@ $ mcnet run --server survival -- java -jar paper.jar nogui
 
 While the server runs, `server.properties` holds the real password. When it stops, the placeholder is back.
 
-The jars are not in Git. To get them on another machine, give each pin a `url` or [set up a bucket](/guides/bucket/). `validate` warns about pins that only this machine has.
+The jars are not in Git. To get them on another machine, give each pin a `url` or [set up a bucket](/mcnet-docs/guides/bucket/). `validate` warns about pins that only this machine has.

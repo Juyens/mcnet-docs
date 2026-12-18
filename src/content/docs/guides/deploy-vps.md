@@ -7,8 +7,8 @@ description: Build the production servers on the machine that runs them.
 
 ## Before the first deploy
 
-1. [Install mcnet](/start/install/), Git and Java on the VPS.
-2. Make sure every pinned jar has a `url` or is in the [bucket](/guides/bucket/): the VPS has no local copies.
+1. [Install mcnet](/mcnet-docs/start/install/), Git and Java on the VPS.
+2. Make sure every pinned jar has a `url` or is in the [bucket](/mcnet-docs/guides/bucket/): the VPS has no local copies.
 3. Give the VPS read access to the repository with a deploy key or a credential helper.
 4. Create the production `.env` on the VPS, outside the deployed folders, with the values of the declared secrets and the `MCNET_BUCKET_*` settings. Make it readable only by the user that runs the servers:
 
