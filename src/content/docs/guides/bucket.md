@@ -1,17 +1,15 @@
 ---
 title: Set up the bucket
-description: Configure an S3-compatible bucket and upload the pinned jars.
+description: Share pinned jars across machines using S3-compatible storage.
 ---
 
-The bucket lets other machines, and `deploy`, get your jars. Any S3-compatible storage works; the examples use Cloudflare R2.
+## Create a bucket
 
-## Create it
+Choose an S3-compatible service. This example uses Cloudflare R2. Create a bucket and an access key with permission to list, read, write and delete objects.
 
-Create a bucket and an access key that can list, read, write and delete objects in it.
+## Configure access
 
-## Configure
-
-Add the settings to the `.env` of the network:
+Add these settings to the network's `.env` so other machines can fetch jars and deploy servers with the same configuration.
 
 ```sh
 MCNET_BUCKET_ENDPOINT=https://<account-id>.r2.cloudflarestorage.com
@@ -20,15 +18,11 @@ MCNET_BUCKET_ACCESS_KEY_ID=...
 MCNET_BUCKET_SECRET_ACCESS_KEY=...
 ```
 
-- The endpoint is only the provider's URL, without the bucket name or a path.
-- `MCNET_BUCKET_REGION` defaults to `auto`, which R2 takes. Set it for services that need a region.
-- Set all four variables or none. A partial configuration is an error.
+Use the provider's endpoint without a path or bucket name. Set all four variables together or leave them all unset. R2 accepts the default `MCNET_BUCKET_REGION` of `auto`. Set a region if your provider requires one.
 
-Environment variables with the same names win over the `.env`. `MCNET_` variables are never passed to a server.
+Environment variables override `.env`. Keep bucket credentials in `.env` because `run` skips `MCNET_` entries from that file but inherits exported variables. List just the names with blank values in `.env.example`.
 
-Add the names, with empty values, to `.env.example`, so others know what to set.
-
-## Check and upload
+## Test access and upload jars
 
 ```sh
 mcnet check --write
@@ -36,7 +30,9 @@ mcnet upload
 mcnet validate --bucket
 ```
 
-## Get the jars on another machine
+The first command writes, reads and deletes a test object. The next two upload missing jars and check that the bucket has every jar your network needs.
+
+## Fetch jars on another machine
 
 ```sh
 git clone <your repository>
@@ -45,13 +41,17 @@ cd <your repository>
 mcnet fetch
 ```
 
-## Clean up
+Supply the new machine's `.env` before running `mcnet fetch`.
 
-When jars are no longer pinned by any server, delete them from the bucket:
+## Preview and remove unused jars
+
+:::caution
+Pull the latest changes first. If a jar appears only in a commit you haven't pulled, `prune` may treat it as unused.
+:::
 
 ```sh
 mcnet prune --dry-run
 mcnet prune
 ```
 
-Run `prune` from an up to date copy of the network: a jar pinned only in a commit you have not pulled counts as unused.
+Review the preview before confirming the deletion.

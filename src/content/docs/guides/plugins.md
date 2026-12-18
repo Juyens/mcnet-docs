@@ -1,45 +1,49 @@
 ---
 title: Add plugins
-description: Pin, update and remove plugins from a jar file or Modrinth.
+description: Install a plugin from a local jar or Modrinth, update it or remove its files.
 ---
 
-A plugin is a pinned jar in `files/plugins/` plus its manifest. Stop the server before changing its plugins: the plugin commands refuse a running server.
+Stop the server first. mcnet won't change plugins on a running server. Choose one of the following ways to add a jar to `files/plugins/` and create its manifest.
 
-## From a jar file
+## Install a local jar
 
 ```sh
 mcnet plugin add ~/Downloads/LuckPerms-Bukkit-5.5.95.jar --server survival
 ```
 
-The name and version come from the jar's `plugin.yml`, `paper-plugin.yml` or `velocity-plugin.json`. For a jar without one, pass `--name` and `--version`.
+mcnet reads the name and version from `plugin.yml`, `paper-plugin.yml` or `velocity-plugin.json`. If the jar has no descriptor, supply `--name` and `--version`.
 
-mcnet looks the jar up on Modrinth by its hash. If it is there, the pin gets its `url`.
+mcnet also looks up the hash on Modrinth. If it finds the jar, it saves the download `url` with the pin.
 
-## From Modrinth
+## Install from Modrinth
 
 ```sh
 mcnet plugin add modrinth:luckperms --server survival --loader paper
 mcnet plugin add modrinth:luckperms@5.5.95 --server survival --loader paper
 ```
 
-`--loader` is required. Without `@<version>`, mcnet takes the newest release for the loader and the server's Minecraft version. The version is a Modrinth version id or number.
+Choose the first command for the newest release compatible with your loader and Minecraft version. Use the second to select a specific Modrinth version ID or number. Both require `--loader`.
 
-## After adding
+## Track the plugin settings
 
-The new manifest has no rules. Start the server once, then run `mcnet validate` to see the files the plugin created, add rules to `manifests/survival/plugins/<Name>.json` and run `mcnet rules sync`.
+A new manifest starts empty. Start the server once and run `mcnet validate` to find the files the plugin created. Add rules to `manifests/survival/plugins/<Name>.json`, then run `mcnet rules sync`.
 
-## Update
+## Update a plugin
 
 ```sh
 mcnet plugin update modrinth:luckperms --server survival --loader paper
 ```
 
-The jar, version, hash and `url` change; the manifest stays. The new jar must carry the same plugin name. To rename a plugin, remove it and add it again.
+mcnet updates the jar, version, hash and `url` while keeping your manifest. The plugin name must stay the same. To change it, remove the plugin and add it again.
 
-## Remove
+## Remove a plugin
+
+:::caution
+Removal deletes the jar, the manifest and every file whose first matching rule belongs to that manifest, including plugin data. Preview the list with `--dry-run` first.
+:::
 
 ```sh
 mcnet plugin remove LuckPerms --server survival
 ```
 
-This deletes the jar, the manifest and every file whose first matching rule is in that manifest, **plugin data included**. It asks first; `--yes` skips the question, and `--dry-run` lists what would go. Files left in `plugins/<Name>/` that no rule of the manifest decides stay, with a warning.
+mcnet asks for confirmation unless you pass `--yes`. It warns you about files left in `plugins/<Name>/` because the manifest didn't control them.

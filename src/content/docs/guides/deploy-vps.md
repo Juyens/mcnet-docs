@@ -1,48 +1,46 @@
 ---
 title: Deploy to a VPS
-description: Build the production servers on the machine that runs them.
+description: Prepare and update production servers on a Linux VPS.
 ---
 
-`deploy` writes to a folder of the machine it runs on, so run mcnet on the VPS. The examples use a Linux VPS.
+Run mcnet on the VPS because `deploy` writes to a local folder.
 
-## Before the first deploy
+## Prepare the VPS
 
-1. [Install mcnet](/mcnet-docs/start/install/), Git and Java on the VPS.
-2. Make sure every pinned jar has a `url` or is in the [bucket](/mcnet-docs/guides/bucket/): the VPS has no local copies.
-3. Give the VPS read access to the repository with a deploy key or a credential helper.
-4. Create the production `.env` on the VPS, outside the deployed folders, with the values of the declared secrets and the `MCNET_BUCKET_*` settings. Make it readable only by the user that runs the servers:
+1. [Install mcnet](/mcnet-docs/start/install/), Git and Java.
+2. Give each pinned jar a `url` or [upload it to a bucket](/mcnet-docs/guides/bucket/) so a fresh VPS can retrieve it.
+3. Grant read access to the repository with a deploy key or credential helper.
+4. Store production secrets and any `MCNET_BUCKET_*` settings in a separate environment file outside the deployed folders. Restrict access to the server account.
 
 ```sh
 chmod 600 /home/mc/production.env
 ```
 
-## Deploy
+## Deploy your servers
 
 ```sh
 mcnet --env /home/mc/production.env deploy git@github.com:you/my-network.git \
   --server survival --server proxy --to /home/mc/servers
 ```
 
-Add `--ref <tag>` to deploy a tag instead of the default branch.
+This creates one folder per server under `/home/mc/servers/` with the secrets filled in. Add `--ref <tag>` to select a tag instead of the default branch.
 
-Each server is now in `/home/mc/servers/<server>/`, with its secrets written. Start it as you normally would:
+Start each server as usual. For example, if your jar is named `paper.jar`, run the following commands.
 
 ```sh
 cd /home/mc/servers/survival
 java -jar paper.jar nogui
 ```
 
-mcnet does not start or supervise production servers. Use your service manager for that.
+Use your service manager to start and supervise production servers. mcnet finishes once the files are ready.
 
-## Update
+## Update a server
 
-Stop the servers, then deploy again with `--overwrite`:
+Stop the server and preview the update with `--dry-run --verbose` to check each file. Then deploy with `--overwrite`.
 
 ```sh
 mcnet --env /home/mc/production.env deploy git@github.com:you/my-network.git \
   --server survival --to /home/mc/servers --overwrite
 ```
 
-Worlds, logs and plugin data are not touched. A file you removed from the repository stays in the target: delete it by hand. Old versions of pinned plugins move to `plugins/.old/`.
-
-Run with `--dry-run --verbose` first to see each file that would be written.
+This updates `survival`. Worlds, logs and plugin data excluded by your rules stay in place. Old jars for pinned plugins move to `plugins/.old/`. If you removed a file from Git, delete the deployed copy yourself.

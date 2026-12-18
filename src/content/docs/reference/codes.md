@@ -3,14 +3,14 @@ title: Message codes
 description: The stable codes of report items.
 ---
 
-Every item of a report has a code. A code never changes once released. In text output it follows the level, as in `warning[no-rule]`.
+Look for the code in brackets after the message level, as in `warning[no-rule]`. In a [JSON report](/mcnet-docs/reference/json-report/), use the `code` field. Codes stay stable after release.
 
 ## Problems
 
 | Code | Level | Meaning |
 |---|---|---|
 | `failed` | error | The command stopped because of an error. Text output shows it as `error:` without the code. |
-| `no-rule` | warning, info | A file that no rule covers. |
+| `no-rule` | warning, info | No rule matches this file. |
 | `gitignore-stale` | error, warning | A `.gitignore` that does not match the rules. An error in `validate`. |
 | `secret-plaintext` | error | A value that looks like a secret in a file tracked by Git, or a declared secret that holds a value. |
 | `secret-missing` | error | A declared secret whose file or key is not there. |
@@ -18,13 +18,13 @@ Every item of a report has a code. A code never changes once released. In text o
 | `jar-missing` | error, warning, info | A pinned file that is not there or cannot be obtained. |
 | `jar-not-in-bucket` | error | A pinned jar the bucket does not have, with `validate --bucket`. |
 | `jar-young` | info | Unused jars `prune` kept because they were uploaded recently. |
-| `source-failed` | error, warning | A source of jars failed or gave the wrong bytes. |
+| `source-failed` | error, warning | A source failed or returned a file with the wrong hash. |
 | `rule-unused` | warning, info | A rule that matches no file. |
-| `rule-shadowed` | warning, info | A rule that never decides, or repeats an earlier one. |
+| `rule-shadowed` | warning, info | An earlier rule takes precedence or duplicates this one. |
 | `invalid-file` | error | A file that cannot be read or does not follow its format. |
 | `manifest-missing` | error | A manifest the server needs does not exist. |
-| `manifest-unused` | warning, info | A manifest that belongs to no server or plugin, or one `plugin add` kept. |
-| `jar-no-url` | warning, info | A pinned file without a `url` and not in the bucket, or a `url` that could not be looked up. |
+| `manifest-unused` | warning, info | No server or plugin uses this manifest, or `plugin add` kept an existing one. |
+| `jar-no-url` | warning, info | The file lacks both a `url` and a bucket copy, or the URL lookup failed. |
 | `jar-unpinned` | warning | A jar in `plugins/` that no pin names. |
 | `jar-duplicate` | error | Two jars in `plugins/` for the same plugin. |
 | `jar-pin-mismatch` | error | A pinned jar whose descriptor names another plugin or version. |
@@ -32,11 +32,11 @@ Every item of a report has a code. A code never changes once released. In text o
 | `env-example-missing` | warning | A declared variable missing from `.env.example`. |
 | `root-gitignore` | error | A root `.gitignore` that lets `.env` or jars into Git. |
 | `link` | warning | A link inside a server's files, which mcnet does not follow. |
-| `uncommitted` | warning | `deploy` from a folder with changes not committed. |
+| `uncommitted` | warning | Your local deployment includes uncommitted changes. |
 
 ## Changes
 
-These describe what a command did, or would do with `--dry-run`. Their level is `change`, or `info` for detail shown with `--verbose`.
+Use these codes to see what changed or what `--dry-run` would change. Look for the `change` level or, for extra detail with `--verbose`, `info`.
 
 | Code | Text output |
 |---|---|

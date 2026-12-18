@@ -1,33 +1,39 @@
 ---
 title: Install
-description: Build mcnet from source or download a release binary.
+description: Download mcnet or build it with Rust, then check your installation.
 ---
 
-## From source
+## Build from source
 
-You need a current stable Rust (1.100 or later) and a C compiler. From a clone of [the repository](https://github.com/Juyens/mcnet):
+Install stable Rust 1.100 or later and a C compiler. Clone the [mcnet repository](https://github.com/Juyens/mcnet) and run this from its root to install the CLI.
 
 ```sh
 cargo install --path crates/mcnet --locked
 ```
 
-## Release binaries
+## Use a release binary
 
-The [releases](https://github.com/Juyens/mcnet/releases) page holds `mcnet-x86_64-linux` and `mcnet-x86_64-windows.exe`. Download the one for your system, rename it to `mcnet` (`mcnet.exe` on Windows) and put it in your `PATH`. On Linux, make it executable:
+On the [releases page](https://github.com/Juyens/mcnet/releases), look for the file for your system.
+
+| System | Download | Rename to |
+|---|---|---|
+| Linux | `mcnet-x86_64-linux` | `mcnet` |
+| Windows | `mcnet-x86_64-windows.exe` | `mcnet.exe` |
+
+On Linux, make the file executable.
 
 ```sh
 chmod +x mcnet
 ```
 
-## Check the installation
+Move the renamed file to a folder in your `PATH`.
+
+## Check your installation
 
 ```sh
 mcnet version
 ```
 
-It prints the version, the operating system and the architecture, such as `mcnet 0.1.0 (linux x86_64)`.
+You should see the version, operating system and architecture, for example `mcnet 0.1.0 (linux x86_64)`.
 
-## Other tools
-
-- **Git** to version the network, and for `deploy` from a repository URL.
-- **Java** to run the servers. mcnet starts the command you give it.
+Install Git to track changes and deploy from a Git URL. Install Java to run Minecraft. mcnet uses the command you give it to start the server.
