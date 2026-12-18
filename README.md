@@ -1,4 +1,4 @@
-# mcnet-rust-docs
+# mcnet-docs
 
 Documentation site for [mcnet](https://github.com/Juyens/mcnet), built with Astro Starlight.
 
