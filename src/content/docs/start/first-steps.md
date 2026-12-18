@@ -5,6 +5,8 @@ description: Turn a small existing server into a network and run it.
 
 This page takes a small Paper server folder, `old-survival`, and puts it in a new network. The folder holds `paper.jar`, `server.properties`, `eula.txt`, `config/`, one plugin in `plugins/` and its data, a world and logs.
 
+To create a server from nothing instead, see [create a server](/mcnet-docs/guides/create-server/).
+
 Stop the server before you start.
 
 ## Create the network
