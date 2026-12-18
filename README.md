@@ -1,6 +1,6 @@
-# mcnet-rust-docs
+# mcnet-docs
 
-Documentation site for [mcnet-rust](https://github.com/Juyens/mcnet-rust), built with Astro Starlight.
+Documentation site for [mcnet](https://github.com/Juyens/mcnet), built with Astro Starlight.
 
 ```sh
 npm ci

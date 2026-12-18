@@ -12,7 +12,7 @@ export default defineConfig({
       // The build fails on a broken link or anchor.
       plugins: [starlightLinksValidator()],
       social: [
-        { icon: 'github', label: 'GitHub', href: 'https://github.com/Juyens/mcnet-rust' },
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/Juyens/mcnet' },
       ],
       sidebar: [
         {
