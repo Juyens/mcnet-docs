@@ -67,7 +67,7 @@ On Windows, use `-- cmd /c start.bat`.
 ## Choose which files to track
 
 ```console
-$ mcnet validate
+$ mcnet validate --rules
 warning[no-rule]: 1 file has no rule
   --> servers/survival/files/config/
    = help: add rules to manifests/survival/server.rules.json, or run with --verbose to list the files
@@ -78,7 +78,7 @@ warning[no-rule]: no rule covers this file
 ...
 ```
 
-`validate` groups files without rules by folder. Edit `manifests/survival/server.rules.json` to cover your files. Use `git` for settings and `ignore` for worlds, logs and player lists. The first matching rule wins.
+`validate --rules` groups files without rules by folder. Edit `manifests/survival/server.rules.json` to cover your files. Use `git` for settings and `ignore` for worlds, logs and player lists. The first matching rule wins.
 
 ```json
 {

@@ -84,10 +84,10 @@ Enter the plugin name in any case. Once you confirm, mcnet removes the pin, jar,
 ## rules sync
 
 ```
-mcnet rules sync [--server <name> | --all]
+mcnet rules sync [--server <name>]
 ```
 
-Rebuild `.gitignore` for one server with `--server`. The default is `--all`.
+Rebuild the `.gitignore` of every server, or of one with `--server`.
 
 ## rules explain
 
@@ -113,7 +113,7 @@ Start your command in `files/` with [secrets filled in](/mcnet-docs/concepts/sec
 ## upload
 
 ```
-mcnet upload [--server <name> | --all] [--force | --skip] [--private-only]
+mcnet upload [--server <name>] [--force | --skip] [--private-only]
 ```
 
 | Option | Meaning |
@@ -125,7 +125,7 @@ mcnet upload [--server <name> | --all] [--force | --skip] [--private-only]
 ## fetch
 
 ```
-mcnet fetch [--server <name> | --all] [--force]
+mcnet fetch [--server <name>] [--force]
 ```
 
 Restore jars that are missing or changed and [bucket files](/mcnet-docs/concepts/bucket/#files-kept-in-the-bucket) that are missing or out of date. They come from a local copy, the bucket or the jar's `url`. Use `--force` to write while the server runs.
@@ -133,7 +133,7 @@ Restore jars that are missing or changed and [bucket files](/mcnet-docs/concepts
 ## bucket list
 
 ```
-mcnet bucket list [folder] [--server <name> | --all]
+mcnet bucket list [folder] [--server <name>]
 ```
 
 Show what the bucket holds, with the names your network gives it. Each jar has its own line, and the files of a `bucket` rule share one. Pass a folder, relative to `files/`, to see what is inside it. Add `--verbose` to list every file.
@@ -144,7 +144,7 @@ Show what the bucket holds, with the names your network gives it. Each jar has i
 mcnet bucket check [--write]
 ```
 
-Test list access to the bucket. Add `--write` to store, read and delete a test object.
+Test list access to the bucket, warn about files no server uses and report bucket files that are missing. Add `--write` to store, read and delete a test object.
 
 ## bucket prune
 
@@ -172,10 +172,29 @@ See [deploy](/mcnet-docs/concepts/deploy/).
 ## validate
 
 ```
-mcnet validate [--server <name> | --all] [--bucket]
+mcnet validate [--server <name>] [--rules] [--sources] [--jars] [--git]
 ```
 
-Check the network without changing files. Use `--server` to skip network-wide checks such as the root `.gitignore`. Add `--bucket` to require a copy of every pinned jar and bucket file in the bucket.
+Check the network without changing files. By default you get a summary with the command that shows each problem.
+
+```console
+$ mcnet validate
+Rules    2 warnings  mcnet validate --rules
+Sources  ok
+Jars     1 error     mcnet validate --jars
+Git      ok
+```
+
+Each option answers one question in detail. You can combine them, or use `--verbose` to see everything.
+
+| Option | Question |
+|---|---|
+| `--rules` | Does every file have a rule? Warns about files without one and empty plugin manifests. |
+| `--sources` | Can other machines get every jar? Checks that each `url` works, without downloading the jar, and that jars without one are in the bucket. |
+| `--jars` | Are the jars in `plugins/` the ones in `server.json`? Finds jars that are not pinned, changed or duplicated. |
+| `--git` | Is it safe to commit? Finds secrets, an outdated `.gitignore` and bucket files you forgot to upload. |
+
+Use `--server` to check one server and skip network-wide checks such as the root `.gitignore`.
 
 ## upgrade
 

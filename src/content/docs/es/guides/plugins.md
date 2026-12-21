@@ -26,7 +26,7 @@ Elige el primer comando para instalar la versión estable más reciente compatib
 
 ## Guarda la configuración del plugin
 
-El manifiesto nuevo no tiene reglas. Inicia el servidor una vez y ejecuta `mcnet validate` para encontrar los archivos que creó el plugin. Agrega reglas a `manifests/survival/plugins/<Name>.json` y ejecuta `mcnet rules sync`.
+El manifiesto nuevo no tiene reglas. Inicia el servidor una vez y ejecuta `mcnet validate --rules` para encontrar los archivos que creó el plugin. Agrega reglas a `manifests/survival/plugins/<Name>.json` y ejecuta `mcnet rules sync`.
 
 ## Actualiza un plugin
 

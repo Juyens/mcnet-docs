@@ -27,10 +27,10 @@ Las variables de entorno tienen prioridad sobre `.env`. Guarda las credenciales 
 ```sh
 mcnet bucket check --write
 mcnet upload
-mcnet validate --bucket
+mcnet validate --sources
 ```
 
-El primer comando escribe, lee y elimina un objeto de prueba. Los otros dos suben los archivos que faltan y comprueban que el bucket tenga todos los que necesita la red.
+El primer comando escribe, lee y elimina un objeto de prueba. Los otros dos suben los archivos que faltan y comprueban que los demás equipos puedan obtener todos los que necesita la red.
 
 ## Descarga los archivos en otro equipo
 

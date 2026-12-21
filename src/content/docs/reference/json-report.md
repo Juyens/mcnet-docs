@@ -14,13 +14,14 @@ Use `--json` in scripts to read a single report from stdout. During `run`, the s
     {
       "level": "error",
       "code": "gitignore-stale",
+      "topic": "git",
       "server": "survival",
       "path": "servers/survival/files/.gitignore",
       "message": "the .gitignore does not match the rules",
       "help": "run mcnet rules sync --server survival"
     }
   ],
-  "data": { "servers": ["survival"], "noRule": { "survival": {} } }
+  "data": { "topics": ["rules", "sources", "jars", "git"], "servers": ["survival"], "noRule": { "survival": {} } }
 }
 ```
 
@@ -38,6 +39,7 @@ Use `--json` in scripts to read a single report from stdout. During `run`, the s
 |---|---|
 | `level` | `error`, `warning`, `info` or `change`. |
 | `code` | A [stable code](/mcnet-docs/reference/codes/). |
+| `topic` | In `validate`, the question it answers: `rules`, `sources`, `jars` or `git`. Left out when the problem is about the whole network. |
 | `server` | The server, when the item is about one. |
 | `path` | The file or folder, with `/` separators. |
 | `message` | What happened. |
@@ -58,11 +60,11 @@ Match on `code` in your script because the message text can change.
 | `rules explain` | `server`, `path`, `destination`, `reason`; when a rule decides, also `rule`, `manifest`, `owner`, `position` |
 | `run` | `server`, `command`, `exitCode` (`null` if the server did not run) |
 | `bucket list` | `server`, `path`, `jars` and `files` (each with `path`, `servers`, `sha256`, `size`, `rule`), `unused` (each with `key`, `size`, or `null` when you ask for one server or folder) |
-| `bucket check` | `bucket`, `jars` (objects in the bucket), `write` (`true`, or `null` when not asked) |
+| `bucket check` | `bucket`, `jars` and `files` (objects in the bucket), `unused` (count, or `null` if a server can't be read), `write` (`true`, or `null` when not asked) |
 | `upload` | `uploaded` (hashes), `present` (count) |
 | `bucket prune` | `deleted` (hashes), `bytes`, `young` (count) |
 | `deploy` | `source`, `to`, `servers` (each with `server`, `target`, `files`, `jars`, `secrets`, `moved`) |
-| `validate` | `servers`, `noRule` (files without a rule, by server and then by folder) |
+| `validate` | `topics` (the questions answered), `servers`, `noRule` (files without a rule, by server and then by folder) |
 | `version` | `version`, `os`, `arch` |
 
 Expect an empty object for commands outside this table or if the command stops before producing data. A completed check can still return data alongside errors.

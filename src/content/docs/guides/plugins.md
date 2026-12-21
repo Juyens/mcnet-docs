@@ -26,7 +26,7 @@ Choose the first command for the newest release compatible with your loader and 
 
 ## Track the plugin settings
 
-A new manifest starts empty. Start the server once and run `mcnet validate` to find the files the plugin created. Add rules to `manifests/survival/plugins/<Name>.json`, then run `mcnet rules sync`.
+A new manifest starts empty. Start the server once and run `mcnet validate --rules` to find the files the plugin created. Add rules to `manifests/survival/plugins/<Name>.json`, then run `mcnet rules sync`.
 
 ## Update a plugin
 

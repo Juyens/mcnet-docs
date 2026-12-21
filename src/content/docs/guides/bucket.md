@@ -27,10 +27,10 @@ Environment variables override `.env`. Keep bucket credentials in `.env` because
 ```sh
 mcnet bucket check --write
 mcnet upload
-mcnet validate --bucket
+mcnet validate --sources
 ```
 
-The first command writes, reads and deletes a test object. The next two upload missing jars and check that the bucket has every jar your network needs.
+The first command writes, reads and deletes a test object. The next two upload missing jars and check that other machines can get every jar your network needs.
 
 ## Fetch jars on another machine
 

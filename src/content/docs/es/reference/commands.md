@@ -84,10 +84,10 @@ Puedes escribir el nombre del plugin en mayúsculas o minúsculas. Al confirmar,
 ## rules sync
 
 ```
-mcnet rules sync [--server <name> | --all]
+mcnet rules sync [--server <name>]
 ```
 
-Vuelve a generar el `.gitignore` de un servidor con `--server`. Por defecto se aplica a todos (`--all`).
+Vuelve a generar el `.gitignore` de un servidor con `--server`. Sin esa opción se aplica a todos.
 
 ## rules explain
 
@@ -113,7 +113,7 @@ Ejecuta tu comando en `files/` con [los secretos ya incorporados](/mcnet-docs/es
 ## upload
 
 ```
-mcnet upload [--server <name> | --all] [--force | --skip] [--private-only]
+mcnet upload [--server <name>] [--force | --skip] [--private-only]
 ```
 
 | Opción | Uso |
@@ -125,7 +125,7 @@ mcnet upload [--server <name> | --all] [--force | --skip] [--private-only]
 ## fetch
 
 ```
-mcnet fetch [--server <name> | --all] [--force]
+mcnet fetch [--server <name>] [--force]
 ```
 
 Recupera los archivos jar que faltan o cambiaron y los [archivos del bucket](/mcnet-docs/es/concepts/bucket/#archivos-guardados-en-el-bucket) que faltan o están desactualizados. Los obtiene de una copia local, del bucket o de la `url` del jar. Usa `--force` para escribir con el servidor en marcha.
@@ -133,7 +133,7 @@ Recupera los archivos jar que faltan o cambiaron y los [archivos del bucket](/mc
 ## bucket list
 
 ```
-mcnet bucket list [folder] [--server <name> | --all]
+mcnet bucket list [folder] [--server <name>]
 ```
 
 Muestra lo que hay en el bucket con los nombres que tiene en tu red. Cada jar aparece en una línea y los archivos de una regla `bucket` se agrupan en otra. Indica una carpeta, relativa a `files/`, para ver su contenido. Agrega `--verbose` para listar todos los archivos.
@@ -144,7 +144,7 @@ Muestra lo que hay en el bucket con los nombres que tiene en tu red. Cada jar ap
 mcnet bucket check [--write]
 ```
 
-Comprueba si puedes listar el contenido del bucket. Agrega `--write` para guardar, leer y eliminar un objeto de prueba.
+Comprueba si puedes listar el contenido del bucket, avisa de los archivos que ningún servidor usa e informa de los que faltan. Agrega `--write` para guardar, leer y eliminar un objeto de prueba.
 
 ## bucket prune
 
@@ -172,10 +172,29 @@ Consulta cómo funciona el [despliegue](/mcnet-docs/es/concepts/deploy/).
 ## validate
 
 ```
-mcnet validate [--server <name> | --all] [--bucket]
+mcnet validate [--server <name>] [--rules] [--sources] [--jars] [--git]
 ```
 
-Revisa la red sin modificar archivos. Usa `--server` para omitir las comprobaciones generales de la red, como la del `.gitignore` de la raíz. Agrega `--bucket` para exigir que el bucket tenga una copia de cada jar registrado y de cada archivo de `bucket.json`.
+Revisa la red sin modificar archivos. Por defecto muestra un resumen con el comando que detalla cada problema.
+
+```console
+$ mcnet validate
+Rules    2 warnings  mcnet validate --rules
+Sources  ok
+Jars     1 error     mcnet validate --jars
+Git      ok
+```
+
+Cada opción responde una pregunta en detalle. Puedes combinarlas o usar `--verbose` para verlo todo.
+
+| Opción | Pregunta |
+|---|---|
+| `--rules` | ¿Todos los archivos tienen una regla? Avisa de los que no tienen y de los manifiestos de plugins vacíos. |
+| `--sources` | ¿Los demás equipos pueden obtener cada jar? Comprueba que cada `url` funcione, sin descargar el jar, y que los que no tienen estén en el bucket. |
+| `--jars` | ¿Los jar de `plugins/` son los de `server.json`? Encuentra los que no están registrados, cambiaron o están duplicados. |
+| `--git` | ¿Puedes hacer el commit? Encuentra secretos, un `.gitignore` desactualizado y archivos del bucket que olvidaste subir. |
+
+Usa `--server` para revisar un solo servidor y omitir las comprobaciones generales de la red, como la del `.gitignore` de la raíz.
 
 ## upgrade
 

@@ -25,9 +25,9 @@ It pins the startup files and every jar directly under `plugins/`. It reads each
 
 The server and each plugin start with an empty manifest.
 
-1. Run `mcnet validate` to find files without rules.
+1. Run `mcnet validate --rules` to find files without rules.
 2. Add [rules](/mcnet-docs/concepts/rules/) for files or folders in the manifests and run `mcnet rules sync`.
-3. Run `mcnet validate` again. For each `secret-plaintext` finding, [declare the secret](/mcnet-docs/concepts/secrets/) and replace its value with a placeholder.
+3. Run `mcnet validate --git`. For each `secret-plaintext` finding, [declare the secret](/mcnet-docs/concepts/secrets/) and replace its value with a placeholder.
 4. Review `git status` and commit your changes.
 5. [Upload jars to a bucket](/mcnet-docs/guides/bucket/) or add a `url` to each pin so other machines can fetch them.
 

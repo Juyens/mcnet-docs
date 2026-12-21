@@ -67,7 +67,7 @@ En Windows, usa `-- cmd /c start.bat`.
 ## Elige qué archivos guardar
 
 ```console
-$ mcnet validate
+$ mcnet validate --rules
 warning[no-rule]: 1 file has no rule
   --> servers/survival/files/config/
    = help: add rules to manifests/survival/server.rules.json, or run with --verbose to list the files
@@ -78,7 +78,7 @@ warning[no-rule]: no rule covers this file
 ...
 ```
 
-`validate` agrupa por carpeta los archivos que no tienen regla. Edita `manifests/survival/server.rules.json` para incluir tus archivos. Usa `git` para la configuración e `ignore` para los mundos, los registros y las listas de jugadores. Se aplica la primera regla que coincida.
+`validate --rules` agrupa por carpeta los archivos que no tienen regla. Edita `manifests/survival/server.rules.json` para incluir tus archivos. Usa `git` para la configuración e `ignore` para los mundos, los registros y las listas de jugadores. Se aplica la primera regla que coincida.
 
 ```json
 {
