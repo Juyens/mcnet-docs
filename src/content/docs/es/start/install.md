@@ -34,6 +34,20 @@ Mueve el archivo con su nuevo nombre a una carpeta de tu `PATH`.
 mcnet version
 ```
 
-Deberías ver la versión, el sistema operativo y la arquitectura, por ejemplo `mcnet 0.1.0 (linux x86_64)`.
+Deberías ver la versión, el sistema operativo y la arquitectura, por ejemplo `mcnet 0.2.0 (linux x86_64)`.
+
+## Actualizar mcnet
+
+Si descargaste el ejecutable, la versión 0.2.0 y las posteriores se actualizan solas con este comando.
+
+```sh
+mcnet upgrade
+```
+
+En Windows, la versión anterior queda al lado como `mcnet.exe.old` hasta la siguiente actualización. Puedes borrarla.
+
+Si mcnet está en una carpeta que requiere permisos de administrador, ejecuta el comando con esos permisos.
+
+## Qué más necesitas
 
 Instala Git para llevar un historial de los cambios y desplegar desde la URL de un repositorio. También necesitas Java para ejecutar Minecraft. mcnet inicia el servidor con el comando que le indiques.

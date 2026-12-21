@@ -121,13 +121,14 @@ Test list access to the bucket. Add `--write` to store, read and delete a test o
 ## upload
 
 ```
-mcnet upload [--server <name> | --all] [--force | --skip]
+mcnet upload [--server <name> | --all] [--force | --skip] [--private-only]
 ```
 
 | Option | Meaning |
 |---|---|
 | `--force` | Upload jars even if the bucket already has them. |
 | `--skip` | Warn about missing or changed jars and upload the rest. By default, either problem stops the upload. |
+| `--private-only` | Upload only the jars without a `url`, which can't be downloaded from anywhere else. |
 
 ## fetch
 
@@ -167,6 +168,14 @@ mcnet validate [--server <name> | --all] [--bucket]
 ```
 
 Check the network without changing files. Use `--server` to skip network-wide checks such as the root `.gitignore`. Add `--bucket` to require a copy of every pinned jar in the bucket.
+
+## upgrade
+
+```
+mcnet upgrade
+```
+
+Replace mcnet with the latest release from GitHub, after checking its SHA-256. You can run it from any folder. Add `--dry-run` to see whether there is a newer version without installing it.
 
 ## version
 
