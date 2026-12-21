@@ -29,22 +29,40 @@ mcnet init [folder]
 
 Create a network in the current folder or the folder you specify. Running this again refreshes the schemas and keeps your existing `.gitignore`, `.gitattributes` and `.env.example`.
 
+## server list
+
+```
+mcnet server list
+```
+
+List the servers with their Minecraft version, loader and number of plugins.
+
+```console
+$ mcnet server list
+NAME      MINECRAFT  LOADER    PLUGINS
+lobby     26.3       paper     4
+proxy     proxy      velocity  3
+survival  26.3       not set   37
+```
+
 ## server add
 
 ```
-mcnet server add <name> --runtime <file>... [--minecraft <version>] [--from <server>]
+mcnet server add <name> (--minecraft <version> | --proxy) --runtime <file | papermc:<project>[@<version>]>... [--loader <loader>] [--from <server>]
 ```
 
 | Option | Meaning |
 |---|---|
-| `--runtime <file>` | Supply at least one startup file. Repeat for additional files. mcnet copies each into `files/` and pins it. Add plugins separately. |
-| `--minecraft <version>` | The Minecraft version. Leave it out for a proxy. |
-| `--from <server>` | Copy that server's plugins, manifests and `git` files. Its Minecraft version is used unless you give one. |
+| `--runtime <file>` | Supply at least one startup file, or `papermc:<project>` to download the newest stable build from PaperMC. Repeat for additional files. mcnet copies each into `files/` and pins it. Add plugins separately. |
+| `--minecraft <version>` | The Minecraft version. Required unless you use `--proxy` or `--from`. |
+| `--proxy` | Create a proxy, such as Velocity, which has no Minecraft version. |
+| `--loader <loader>` | The software that loads the plugins, such as `paper` or `velocity`. `plugin add` uses it for Modrinth. With `papermc:`, it is the project unless you give one. |
+| `--from <server>` | Copy that server's plugins, manifests and `git` files. Its Minecraft version and loader are used unless you give others. |
 
 ## server import
 
 ```
-mcnet server import <folder> --runtime <file>... [--name <name>] [--minecraft <version>]
+mcnet server import <folder> --runtime <file>... [--name <name>] [--minecraft <version> | --proxy] [--loader <loader>]
 ```
 
 [Import a server](/mcnet-docs/guides/import/) to copy its folder, pin startup files and plugins, and create empty manifests. The folder name becomes the server name unless you specify `--name`.
@@ -69,7 +87,7 @@ mcnet plugin update <jar | modrinth:<project>[@<version>]> --server <name> [opti
 | `--server <name>` | Required. |
 | `--name <name>` | The plugin name, for a jar without a descriptor. |
 | `--version <version>` | Supply the version if the jar doesn't specify one. |
-| `--loader <loader>` | The Modrinth loader, such as `paper` or `velocity`. Required with `modrinth:`, not allowed with a file. |
+| `--loader <loader>` | The Modrinth loader, such as `paper` or `velocity`. Required with `modrinth:` if `server.json` has no `loader`. Not allowed with a file. |
 
 Use `add` to pin a plugin. It creates a manifest only if one doesn't exist. Use `update` to replace the jar and keep the manifest.
 
@@ -84,10 +102,10 @@ Enter the plugin name in any case. Once you confirm, mcnet removes the pin, jar,
 ## rules sync
 
 ```
-mcnet rules sync [--server <name> | --all]
+mcnet rules sync [--server <name>]
 ```
 
-Rebuild `.gitignore` for one server with `--server`. The default is `--all`.
+Rebuild the `.gitignore` of every server, or of one with `--server`.
 
 ## rules explain
 
@@ -113,7 +131,7 @@ Start your command in `files/` with [secrets filled in](/mcnet-docs/concepts/sec
 ## upload
 
 ```
-mcnet upload [--server <name> | --all] [--force | --skip] [--private-only]
+mcnet upload [--server <name>] [--force | --skip] [--private-only]
 ```
 
 | Option | Meaning |
@@ -125,7 +143,7 @@ mcnet upload [--server <name> | --all] [--force | --skip] [--private-only]
 ## fetch
 
 ```
-mcnet fetch [--server <name> | --all] [--force]
+mcnet fetch [--server <name>] [--force]
 ```
 
 Restore jars that are missing or changed and [bucket files](/mcnet-docs/concepts/bucket/#files-kept-in-the-bucket) that are missing or out of date. They come from a local copy, the bucket or the jar's `url`. Use `--force` to write while the server runs.
@@ -133,18 +151,30 @@ Restore jars that are missing or changed and [bucket files](/mcnet-docs/concepts
 ## bucket list
 
 ```
-mcnet bucket list [folder] [--server <name> | --all]
+mcnet bucket list [folder] [--server <name>]
 ```
 
 Show what the bucket holds, with the names your network gives it. Each jar has its own line, and the files of a `bucket` rule share one. Pass a folder, relative to `files/`, to see what is inside it. Add `--verbose` to list every file.
 
-## bucket check
+## bucket status
 
 ```
-mcnet bucket check [--write]
+mcnet bucket status
 ```
 
-Test list access to the bucket. Add `--write` to store, read and delete a test object.
+Show the bucket's name and endpoint, whether mcnet can read, write and delete there, how much it holds, and how many files no server uses or are missing. It stores and deletes a small test object, unless you add `--dry-run`. A key that can only read shows `Write  no`.
+
+```console
+$ mcnet bucket status
+Bucket    my-network-jars
+Endpoint  https://<account-id>.r2.cloudflarestorage.com
+Read      ok
+Write     ok
+Delete    ok
+Holds     1536 files, 90.9 MB
+Unused    none
+Missing   none
+```
 
 ## bucket prune
 
@@ -172,10 +202,29 @@ See [deploy](/mcnet-docs/concepts/deploy/).
 ## validate
 
 ```
-mcnet validate [--server <name> | --all] [--bucket]
+mcnet validate [--server <name>] [--rules] [--sources] [--jars] [--git]
 ```
 
-Check the network without changing files. Use `--server` to skip network-wide checks such as the root `.gitignore`. Add `--bucket` to require a copy of every pinned jar and bucket file in the bucket.
+Check the network without changing files. By default you get a summary with the command that shows each problem.
+
+```console
+$ mcnet validate
+Rules    2 warnings  mcnet validate --rules
+Sources  ok
+Jars     1 error     mcnet validate --jars
+Git      ok
+```
+
+Each option answers one question in detail. You can combine them, or use `--verbose` to see everything.
+
+| Option | Question |
+|---|---|
+| `--rules` | Does every file have a rule? Warns about files without one and empty plugin manifests. |
+| `--sources` | Can other machines get every jar? Checks that each `url` works, without downloading the jar, and that jars without one are in the bucket. |
+| `--jars` | Are the jars in `plugins/` the ones in `server.json`? Finds jars that are not pinned, changed or duplicated. |
+| `--git` | Is it safe to commit? Finds secrets, an outdated `.gitignore` and bucket files you forgot to upload. |
+
+Use `--server` to check one server and skip network-wide checks such as the root `.gitignore`.
 
 ## upgrade
 

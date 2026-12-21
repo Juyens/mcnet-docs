@@ -11,6 +11,7 @@ Open `servers/<server>/server.json` to check which files mcnet expects. Each SHA
   "serverVersion": 1,
   "name": "survival",
   "minecraft": "26.3",
+  "loader": "paper",
   "runtime": [
     {
       "path": "paper.jar",
@@ -35,7 +36,9 @@ Open `servers/<server>/server.json` to check which files mcnet expects. Each SHA
 | `$schema` | no | The schema, for editors. |
 | `serverVersion` | yes | The format version, `1`. |
 | `name` | yes | The server name. It must match the folder. |
-| `minecraft` | no | The Minecraft version. Left out for a proxy. |
+| `minecraft` | no | The Minecraft version. A proxy has none. |
+| `proxy` | no | `true` for a proxy, such as Velocity. |
+| `loader` | no | The software that loads the plugins, with its Modrinth name, such as `paper` or `velocity`. |
 | `runtime` | yes | Pinned files the server needs that are not plugins. Can be empty. |
 | `plugins` | yes | Pinned plugin jars. Can be empty. |
 

@@ -46,12 +46,12 @@ mcnet copia el servidor sin modificar la carpeta original. Usa `--runtime` por c
 Al principio no hay reglas, así que Git ignora los archivos importados. Revisa cuáles necesitan una regla.
 
 ```console
-$ mcnet validate
+$ mcnet validate --rules
 warning[no-rule]: no rule covers this file
   --> servers/survival/files/server.properties
    = help: add a rule to manifests/survival/server.rules.json
 ...
-validation passed with 7 warnings
+Rules    6 warnings
 ```
 
 En `manifests/survival/server.rules.json`, incluye la configuración y el archivo del EULA. Deja el mundo y los registros en el servidor.
@@ -96,7 +96,7 @@ $ mcnet rules sync
 Vuelve a validar la red. Como ahora incluyes `server.properties` en Git, mcnet busca secretos en ese archivo.
 
 ```console
-$ mcnet validate
+$ mcnet validate --git
 error[secret-plaintext]: possible secret in a file tracked by Git
   --> servers/survival/files/server.properties (key rcon.password)
    = help: declare it in secrets and use ${VARIABLE} instead of the value
@@ -140,4 +140,4 @@ $ mcnet run --server survival -- java -jar paper.jar nogui
 
 Mientras el servidor está en marcha, `server.properties` contiene la contraseña real. Cuando se detiene, mcnet restaura el marcador.
 
-Git ignora los archivos jar. Si `validate` te avisa que un archivo solo está disponible en tu equipo, agrega una `url` a su entrada o [configura un bucket](/mcnet-docs/es/guides/bucket/) para que otros equipos puedan descargarlo.
+Git ignora los archivos jar. Si `mcnet validate --sources` te avisa que un archivo no tiene `url`, agrega una `url` a su entrada o [configura un bucket](/mcnet-docs/es/guides/bucket/) para que otros equipos puedan descargarlo.

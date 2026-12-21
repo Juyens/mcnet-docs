@@ -20,17 +20,19 @@ MCNET_BUCKET_SECRET_ACCESS_KEY=...
 
 Usa la URL del servicio sin rutas ni el nombre del bucket. Configura las cuatro variables juntas o deja las cuatro sin definir. R2 acepta `auto`, el valor predeterminado de `MCNET_BUCKET_REGION`. Indica una región si tu proveedor lo requiere.
 
+Para compartir un bucket entre varias redes, dale a cada una su propio `MCNET_BUCKET_PREFIX`, por ejemplo `drimtim`. mcnet guarda entonces los archivos de esa red en `drimtim/` y nunca ve ni elimina los de las demás.
+
 Las variables de entorno tienen prioridad sobre `.env`. Guarda las credenciales en `.env` porque `run` omite las variables `MCNET_` de ese archivo, pero hereda las que exportes en tu entorno. En `.env.example`, deja los valores en blanco.
 
 ## Prueba el acceso y sube los archivos
 
 ```sh
-mcnet bucket check --write
+mcnet bucket status
 mcnet upload
-mcnet validate --bucket
+mcnet validate --sources
 ```
 
-El primer comando escribe, lee y elimina un objeto de prueba. Los otros dos suben los archivos que faltan y comprueban que el bucket tenga todos los que necesita la red.
+El primer comando muestra si este equipo puede leer, escribir y eliminar en el bucket. Los otros dos suben los archivos que faltan y comprueban que los demás equipos puedan obtener todos los que necesita la red.
 
 ## Descarga los archivos en otro equipo
 

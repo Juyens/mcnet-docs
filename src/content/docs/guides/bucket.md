@@ -20,17 +20,19 @@ MCNET_BUCKET_SECRET_ACCESS_KEY=...
 
 Use the provider's endpoint without a path or bucket name. Set all four variables together or leave them all unset. R2 accepts the default `MCNET_BUCKET_REGION` of `auto`. Set a region if your provider requires one.
 
+To share one bucket between several networks, give each one its own `MCNET_BUCKET_PREFIX`, such as `drimtim`. mcnet then keeps that network's files under `drimtim/` and never sees, or prunes, the others'.
+
 Environment variables override `.env`. Keep bucket credentials in `.env` because `run` skips `MCNET_` entries from that file but inherits exported variables. List just the names with blank values in `.env.example`.
 
 ## Test access and upload jars
 
 ```sh
-mcnet bucket check --write
+mcnet bucket status
 mcnet upload
-mcnet validate --bucket
+mcnet validate --sources
 ```
 
-The first command writes, reads and deletes a test object. The next two upload missing jars and check that the bucket has every jar your network needs.
+The first command shows whether this machine can read, write and delete in the bucket. The next two upload missing jars and check that other machines can get every jar your network needs.
 
 ## Fetch jars on another machine
 

@@ -25,9 +25,9 @@ Registra los archivos de inicio y todos los jar que están directamente en `plug
 
 El servidor y cada plugin empiezan con un manifiesto vacío.
 
-1. Ejecuta `mcnet validate` para detectar archivos sin reglas.
+1. Ejecuta `mcnet validate --rules` para detectar archivos sin reglas.
 2. Agrega [reglas](/mcnet-docs/es/concepts/rules/) para archivos o carpetas en los manifiestos y ejecuta `mcnet rules sync`.
-3. Vuelve a ejecutar `mcnet validate`. Por cada `secret-plaintext`, [declara el secreto](/mcnet-docs/es/concepts/secrets/) y reemplaza su valor por un marcador.
+3. Ejecuta `mcnet validate --git`. Por cada `secret-plaintext`, [declara el secreto](/mcnet-docs/es/concepts/secrets/) y reemplaza su valor por un marcador.
 4. Revisa `git status` y haz el commit.
 5. [Sube los archivos jar a un bucket](/mcnet-docs/es/guides/bucket/) o agrega una `url` a cada entrada para que otros equipos puedan descargarlos.
 

@@ -14,16 +14,24 @@ cd my-network
 
 ## Add Paper
 
-Download your server jar. This example uses `paper-26.3-277.jar`. Repeat `--runtime` for each startup file other than plugins. For a proxy, omit `--minecraft`.
+Create the server with its name, Minecraft version and startup file. With `papermc:paper`, mcnet downloads the newest stable build of Paper and records its `url`, so other machines can fetch it.
 
 ```console
-$ mcnet server add survival --runtime ../paper-26.3-277.jar --minecraft 26.3
-      Copied servers/survival/files/paper-26.3-277.jar
+$ mcnet server add survival --minecraft 26.3 --runtime papermc:paper
+      Copied servers/survival/files/paper-26.3-277.jar from papermc:paper
      Created manifests/survival/server.rules.json (no rules yet)
       Pinned paper-26.3-277.jar in servers/survival/server.json
      Created servers/survival/server.json
      Created servers/survival/files/.gitignore
     Finished 5 changes
+```
+
+To use a jar you already have, pass its path instead, as in `--runtime ../server.jar --loader paper`. Repeat `--runtime` for each startup file other than plugins.
+
+For a proxy, use `--proxy` instead of `--minecraft`.
+
+```sh
+mcnet server add proxy --proxy --runtime papermc:velocity
 ```
 
 Your server runs in `servers/survival/files/`. Check `server.json` for the jar's SHA-256 hash. Yours depends on the file you downloaded.
@@ -34,17 +42,20 @@ Your server runs in `servers/survival/files/`. Check `server.json` for the jar's
   "serverVersion": 1,
   "name": "survival",
   "minecraft": "26.3",
+  "loader": "paper",
   "runtime": [
     {
       "path": "paper-26.3-277.jar",
-      "sha256": "081ed9e93594efaed9a6c74f108d39902fa8a7245cd365fb157ddcf513af52c1"
+      "version": "26.3-277",
+      "sha256": "081ed9e93594efaed9a6c74f108d39902fa8a7245cd365fb157ddcf513af52c1",
+      "url": "https://fill-data.papermc.io/v1/objects/081ed9e93594efaed9a6c74f108d39902fa8a7245cd365fb157ddcf513af52c1/paper-26.3-277.jar"
     }
   ],
   "plugins": []
 }
 ```
 
-Git skips jars. Add a public download link as `"url"` in the runtime entry or [upload the jar to a bucket](/mcnet-docs/guides/bucket/) so `mcnet fetch` and `mcnet deploy` can retrieve it elsewhere.
+Git skips jars. `papermc:` already records a `url`, so `mcnet fetch` and `mcnet deploy` can get the jar on another machine. For a jar of your own, add a public download link as `"url"` in its `runtime` entry or [upload it to a bucket](/mcnet-docs/guides/bucket/).
 
 To reuse an existing server's plugins, manifests and `git` files, choose a new server name and add `--from survival`.
 
@@ -67,7 +78,7 @@ On Windows, use `-- cmd /c start.bat`.
 ## Choose which files to track
 
 ```console
-$ mcnet validate
+$ mcnet validate --rules
 warning[no-rule]: 1 file has no rule
   --> servers/survival/files/config/
    = help: add rules to manifests/survival/server.rules.json, or run with --verbose to list the files
@@ -78,7 +89,7 @@ warning[no-rule]: no rule covers this file
 ...
 ```
 
-`validate` groups files without rules by folder. Edit `manifests/survival/server.rules.json` to cover your files. Use `git` for settings and `ignore` for worlds, logs and player lists. The first matching rule wins.
+`validate --rules` groups files without rules by folder. Edit `manifests/survival/server.rules.json` to cover your files. Use `git` for settings and `ignore` for worlds, logs and player lists. The first matching rule wins.
 
 ```json
 {

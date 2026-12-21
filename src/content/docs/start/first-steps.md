@@ -46,12 +46,12 @@ mcnet copies the server and leaves the original folder intact. Use `--runtime` f
 With empty rules, Git ignores the imported files. Check which files still need a rule.
 
 ```console
-$ mcnet validate
+$ mcnet validate --rules
 warning[no-rule]: no rule covers this file
   --> servers/survival/files/server.properties
    = help: add a rule to manifests/survival/server.rules.json
 ...
-validation passed with 7 warnings
+Rules    6 warnings
 ```
 
 In `manifests/survival/server.rules.json`, track the settings and EULA file. Keep the world and logs local.
@@ -96,7 +96,7 @@ $ mcnet rules sync
 Run validation again. Now that you've selected `server.properties` for Git, mcnet checks it for secrets.
 
 ```console
-$ mcnet validate
+$ mcnet validate --git
 error[secret-plaintext]: possible secret in a file tracked by Git
   --> servers/survival/files/server.properties (key rcon.password)
    = help: declare it in secrets and use ${VARIABLE} instead of the value
@@ -140,4 +140,4 @@ $ mcnet run --server survival -- java -jar paper.jar nogui
 
 mcnet fills in the password in `server.properties` while the server runs and restores the placeholder when it stops.
 
-Git skips jars. If `validate` warns that a jar is only available locally, add a `url` to its entry or [set up a bucket](/mcnet-docs/guides/bucket/) so other machines can fetch it.
+Git skips jars. If `mcnet validate --sources` warns that a jar has no `url`, add a `url` to its entry or [set up a bucket](/mcnet-docs/guides/bucket/) so other machines can fetch it.

@@ -14,13 +14,14 @@ Usa `--json` en tus scripts para leer un único informe en la salida estándar. 
     {
       "level": "error",
       "code": "gitignore-stale",
+      "topic": "git",
       "server": "survival",
       "path": "servers/survival/files/.gitignore",
       "message": "the .gitignore does not match the rules",
       "help": "run mcnet rules sync --server survival"
     }
   ],
-  "data": { "servers": ["survival"], "noRule": { "survival": {} } }
+  "data": { "topics": ["rules", "sources", "jars", "git"], "servers": ["survival"], "noRule": { "survival": {} } }
 }
 ```
 
@@ -38,6 +39,7 @@ Usa `--json` en tus scripts para leer un único informe en la salida estándar. 
 |---|---|
 | `level` | `error`, `warning`, `info` o `change`. |
 | `code` | [Código estable](/mcnet-docs/es/reference/codes/). |
+| `topic` | En `validate`, la pregunta que responde: `rules`, `sources`, `jars` o `git`. Se omite si el problema afecta a toda la red. |
 | `server` | Servidor al que se refiere el elemento, si corresponde. |
 | `path` | Archivo o carpeta, con `/` como separador. |
 | `message` | Qué ocurrió. |
@@ -52,17 +54,18 @@ En tus scripts, compara el campo `code` porque el texto del mensaje puede cambia
 | Comando | Campos |
 |---|---|
 | `init` | `root` |
+| `server list` | `servers` (cada elemento incluye `name`, `minecraft`, `proxy`, `loader`, `plugins`; `null` si no está definido) |
 | `server import` | `server`, `files`, `plugins` (cantidad) |
 | `plugin add`, `update`, `remove` | `server`, `plugin`, `version`, `path`, `sha256`, `url`, `previous` (`version`, `path`, `sha256` o `null`) |
 | `rules sync` | `servers` |
 | `rules explain` | `server`, `path`, `destination`, `reason` y, si se aplicó una regla, `rule`, `manifest`, `owner`, `position` |
 | `run` | `server`, `command`, `exitCode` (`null` si el servidor no se ejecutó) |
 | `bucket list` | `server`, `path`, `jars` y `files` (cada elemento incluye `path`, `servers`, `sha256`, `size`, `rule`), `unused` (cada elemento incluye `key`, `size`; es `null` si pides un solo servidor o carpeta) |
-| `bucket check` | `bucket`, `jars` (objetos del bucket), `write` (`true` o `null` si no se solicitó la prueba) |
+| `bucket status` | `bucket`, `endpoint`, `prefix`, `write` y `delete` (`true`, `false` o `null` si no se probó), `objects`, `bytes`, `unused` y `missing` (cantidades, o `null` si no se puede leer un servidor) |
 | `upload` | `uploaded` (hashes), `present` (cantidad) |
 | `bucket prune` | `deleted` (hashes), `bytes`, `young` (cantidad) |
 | `deploy` | `source`, `to`, `servers` (cada elemento incluye `server`, `target`, `files`, `jars`, `secrets`, `moved`) |
-| `validate` | `servers`, `noRule` (archivos sin regla agrupados por servidor y luego por carpeta) |
+| `validate` | `topics` (preguntas respondidas), `servers`, `noRule` (archivos sin regla agrupados por servidor y luego por carpeta) |
 | `version` | `version`, `os`, `arch` |
 
 Si el comando no aparece en la tabla o se detuvo antes de generar datos, `data` contiene un objeto vacío. Una comprobación que terminó puede devolver datos aunque haya detectado errores.
