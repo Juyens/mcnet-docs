@@ -1,6 +1,6 @@
 ---
 title: Configurar el bucket
-description: Comparte archivos jar entre equipos con almacenamiento compatible con S3.
+description: Comparte archivos jar y otros que no van en Git con almacenamiento compatible con S3.
 ---
 
 ## Crea un bucket
@@ -42,6 +42,29 @@ mcnet fetch
 ```
 
 Coloca el archivo `.env` en el nuevo equipo antes de ejecutar `mcnet fetch`.
+
+## Comparte archivos que no pueden ir en Git
+
+Los modelos y las texturas que compraste no deben estar en un repositorio público. Envíalos al bucket con una regla en el manifiesto del plugin, antes de cualquier regla más general.
+
+```json
+"rules": [
+  { "path": "plugins/BetterModel/config.yml", "to": "git" },
+  { "path": "plugins/BetterModel/models/**", "to": "bucket" },
+  { "path": "plugins/BetterModel/**", "to": "ignore" }
+]
+```
+
+Aplica la regla y sube los archivos. Después, haz un commit con el manifiesto, el `.gitignore` y el archivo `servers/<server>/bucket.json` que crea `upload`.
+
+```sh
+mcnet rules sync
+mcnet upload
+```
+
+Los demás obtienen los archivos con `git pull` y `mcnet fetch`. `mcnet deploy` también los incluye.
+
+Cada vez que agregues, edites o elimines uno de estos archivos, vuelve a ejecutar `mcnet upload` y haz un commit de `bucket.json`. Si lo olvidas, `validate` te avisa con `not-uploaded`.
 
 ## Revisa y elimina los archivos en desuso
 

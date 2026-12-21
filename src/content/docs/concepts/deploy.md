@@ -16,13 +16,13 @@ This builds `survival` in `/srv/minecraft/survival/`. Each server gets its own `
 
 ## Check what gets deployed
 
-mcnet copies files selected by `git` rules and adds the pinned jars. It leaves out `manifests/` and `server.json`.
+mcnet copies files selected by `git` rules and adds the pinned jars and the files listed in `bucket.json`. It leaves out `manifests/` and `server.json`.
 
 The deployed files contain real secret values. Supply only the variables for the servers you select, using the network's `.env` or `--env`. Environment variables take precedence.
 
 ## Update an existing server
 
-Use `--dry-run` to run checks and retrieve jars without writing to the target. mcnet checks the deployment before writing and builds a new server folder separately before moving it into place.
+Use `--dry-run` to run checks and retrieve jars and bucket files without writing to the target. mcnet checks the deployment before writing and builds a new server folder separately before moving it into place.
 
 By default, the target must be empty or absent. Stop the server before using `--overwrite` on a populated folder. mcnet refuses to overwrite a server while a world holds `session.lock`.
 

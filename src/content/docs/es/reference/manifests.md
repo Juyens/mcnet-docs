@@ -31,7 +31,7 @@ Usa `manifests/<server>/server.rules.json` para el servidor y `manifests/<server
 | Campo | Obligatorio | Significado |
 |---|---|---|
 | `path` | Sí | [Patrón](/mcnet-docs/es/concepts/rules/#patrones) relativo a `files/`. |
-| `to` | Sí | `git` o `ignore`. |
+| `to` | Sí | `git`, `ignore` o `bucket`. |
 | `note` | No | Texto libre que aparece en `rules explain`. |
 
 ## Declarar secretos

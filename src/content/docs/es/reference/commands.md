@@ -126,9 +126,9 @@ mcnet upload [--server <name> | --all] [--force | --skip] [--private-only]
 
 | Opción | Uso |
 |---|---|
-| `--force` | Sube los archivos aunque ya estén en el bucket. |
-| `--skip` | Omite los archivos que faltan o cambiaron, muestra una advertencia y sube el resto. Por defecto, cualquiera de estos problemas detiene la operación. |
-| `--private-only` | Sube solo los archivos sin `url`, los que no se pueden descargar de otro lugar. |
+| `--force` | Sube los archivos aunque ya estén en el bucket y comparte tu copia de los que también cambiaron en la red. |
+| `--skip` | Omite los archivos que no se pueden subir, como los jar que faltan o cambiaron, muestra una advertencia y sube el resto. Por defecto, cualquiera de estos problemas detiene la operación. |
+| `--private-only` | Omite los archivos jar que tienen `url`, porque se pueden descargar de otro lugar. |
 
 ## fetch
 
@@ -136,7 +136,7 @@ mcnet upload [--server <name> | --all] [--force | --skip] [--private-only]
 mcnet fetch [--server <name> | --all] [--force]
 ```
 
-Recupera los archivos que faltan o cambiaron desde una copia local, el bucket o la `url`. Usa `--force` para escribir con el servidor en marcha.
+Recupera los archivos jar que faltan o cambiaron y los [archivos del bucket](/mcnet-docs/es/concepts/bucket/#archivos-guardados-en-el-bucket) que faltan o están desactualizados. Los obtiene de una copia local, del bucket o de la `url` del jar. Usa `--force` para escribir con el servidor en marcha.
 
 ## prune
 
@@ -144,7 +144,7 @@ Recupera los archivos que faltan o cambiaron desde una copia local, el bucket o 
 mcnet prune [--min-age <days>] [--yes]
 ```
 
-Confirma para borrar los archivos jar que ningún servidor usa. Por defecto, mcnet conserva los que subiste hace menos de un día.
+Confirma para borrar los archivos jar que ningún servidor usa y los que no aparecen en ningún `bucket.json`. Por defecto, mcnet conserva los que subiste hace menos de un día.
 
 ## deploy
 
@@ -167,7 +167,7 @@ Consulta cómo funciona el [despliegue](/mcnet-docs/es/concepts/deploy/).
 mcnet validate [--server <name> | --all] [--bucket]
 ```
 
-Revisa la red sin modificar archivos. Usa `--server` para omitir las comprobaciones generales de la red, como la del `.gitignore` de la raíz. Agrega `--bucket` para exigir una copia de cada jar registrado en el bucket.
+Revisa la red sin modificar archivos. Usa `--server` para omitir las comprobaciones generales de la red, como la del `.gitignore` de la raíz. Agrega `--bucket` para exigir que el bucket tenga una copia de cada jar registrado y de cada archivo de `bucket.json`.
 
 ## upgrade
 
