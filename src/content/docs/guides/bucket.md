@@ -25,7 +25,7 @@ Environment variables override `.env`. Keep bucket credentials in `.env` because
 ## Test access and upload jars
 
 ```sh
-mcnet check --write
+mcnet bucket check --write
 mcnet upload
 mcnet validate --bucket
 ```
@@ -69,12 +69,12 @@ Run `mcnet upload` again whenever you add, edit or delete one of these files, an
 ## Preview and remove unused files
 
 :::caution
-Pull the latest changes first. If a file appears only in a commit you haven't pulled, `prune` may treat it as unused.
+Pull the latest changes first. If a file appears only in a commit you haven't pulled, `bucket prune` may treat it as unused.
 :::
 
 ```sh
-mcnet prune --dry-run
-mcnet prune
+mcnet bucket prune --dry-run
+mcnet bucket prune
 ```
 
 Review the preview before confirming the deletion.

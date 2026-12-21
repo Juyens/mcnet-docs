@@ -110,14 +110,6 @@ mcnet run --server <name> [--allow-missing] [--force] -- <command>...
 
 Start your command in `files/` with [secrets filled in](/mcnet-docs/concepts/secrets/).
 
-## check
-
-```
-mcnet check [--write]
-```
-
-Test list access to the bucket. Add `--write` to store, read and delete a test object.
-
 ## upload
 
 ```
@@ -138,10 +130,26 @@ mcnet fetch [--server <name> | --all] [--force]
 
 Restore jars that are missing or changed and [bucket files](/mcnet-docs/concepts/bucket/#files-kept-in-the-bucket) that are missing or out of date. They come from a local copy, the bucket or the jar's `url`. Use `--force` to write while the server runs.
 
-## prune
+## bucket list
 
 ```
-mcnet prune [--min-age <days>] [--yes]
+mcnet bucket list [folder] [--server <name> | --all]
+```
+
+Show what the bucket holds, with the names your network gives it. Each jar has its own line, and the files of a `bucket` rule share one. Pass a folder, relative to `files/`, to see what is inside it. Add `--verbose` to list every file.
+
+## bucket check
+
+```
+mcnet bucket check [--write]
+```
+
+Test list access to the bucket. Add `--write` to store, read and delete a test object.
+
+## bucket prune
+
+```
+mcnet bucket prune [--min-age <days>] [--yes]
 ```
 
 Confirm to delete jars that no server pins and files that no `bucket.json` lists. By default, mcnet keeps uploads less than one day old.
