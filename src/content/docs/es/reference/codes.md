@@ -18,6 +18,11 @@ Busca el código entre corchetes después del nivel del mensaje, como en `warnin
 | `jar-missing` | error, warning, info | Falta un archivo registrado o no se pudo obtener. |
 | `jar-not-in-bucket` | error | Con `validate --bucket`, falta un jar registrado en el bucket. |
 | `jar-young` | info | `prune` conservó archivos en desuso porque se subieron hace poco. |
+| `not-uploaded` | warning | Archivos de una regla `bucket` que cambiaron en este equipo y no se subieron. |
+| `file-missing` | error, info | Un archivo de `bucket.json` no está en este equipo o no se pudo obtener. |
+| `file-outdated` | error, warning | Un archivo del bucket es más antiguo que el de la red. |
+| `file-conflict` | error, warning | Un archivo del bucket cambió en este equipo y también en la red. |
+| `file-not-in-bucket` | error | Con `validate --bucket`, falta en el bucket un archivo de `bucket.json`. |
 | `source-failed` | error, warning | Una fuente falló o devolvió un archivo con otro hash. |
 | `rule-unused` | warning, info | La regla no coincide con ningún archivo. |
 | `rule-shadowed` | warning, info | Una regla anterior tiene prioridad o es idéntica. |

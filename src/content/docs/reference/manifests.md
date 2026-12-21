@@ -31,7 +31,7 @@ Use `manifests/<server>/server.rules.json` for server settings and `manifests/<s
 | Field | Required | Meaning |
 |---|---|---|
 | `path` | yes | A [pattern](/mcnet-docs/concepts/rules/#patterns) relative to `files/`. |
-| `to` | yes | `git` or `ignore`. |
+| `to` | yes | `git`, `ignore` or `bucket`. |
 | `note` | no | Free text. `rules explain` shows it. |
 
 ## Declare secrets

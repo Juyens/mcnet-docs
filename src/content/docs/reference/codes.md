@@ -17,7 +17,12 @@ Look for the code in brackets after the message level, as in `warning[no-rule]`.
 | `jar-hash-mismatch` | error, warning | A file that differs from its pin. |
 | `jar-missing` | error, warning, info | A pinned file that is not there or cannot be obtained. |
 | `jar-not-in-bucket` | error | A pinned jar the bucket does not have, with `validate --bucket`. |
-| `jar-young` | info | Unused jars `prune` kept because they were uploaded recently. |
+| `jar-young` | info | Unused files `prune` kept because they were uploaded recently. |
+| `not-uploaded` | warning | Files of a `bucket` rule that changed here and are not uploaded. |
+| `file-missing` | error, info | A file listed in `bucket.json` that is not on this machine or cannot be obtained. |
+| `file-outdated` | error, warning | A bucket file older than the one in the network. |
+| `file-conflict` | error, warning | A bucket file that changed both here and in the network. |
+| `file-not-in-bucket` | error | A file listed in `bucket.json` that the bucket does not have, with `validate --bucket`. |
 | `source-failed` | error, warning | A source failed or returned a file with the wrong hash. |
 | `rule-unused` | warning, info | A rule that matches no file. |
 | `rule-shadowed` | warning, info | An earlier rule takes precedence or duplicates this one. |

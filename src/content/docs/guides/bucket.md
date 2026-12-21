@@ -1,6 +1,6 @@
 ---
 title: Set up the bucket
-description: Share pinned jars across machines using S3-compatible storage.
+description: Share jars and other files kept out of Git using S3-compatible storage.
 ---
 
 ## Create a bucket
@@ -43,10 +43,33 @@ mcnet fetch
 
 Supply the new machine's `.env` before running `mcnet fetch`.
 
-## Preview and remove unused jars
+## Share files that can't go in Git
+
+Purchased models and textures don't belong in a public repository. Send them to the bucket with a rule in the plugin's manifest, before any broader rule.
+
+```json
+"rules": [
+  { "path": "plugins/BetterModel/config.yml", "to": "git" },
+  { "path": "plugins/BetterModel/models/**", "to": "bucket" },
+  { "path": "plugins/BetterModel/**", "to": "ignore" }
+]
+```
+
+Apply the rule and upload the files. Then commit the manifest, the `.gitignore` and the `servers/<server>/bucket.json` that `upload` creates.
+
+```sh
+mcnet rules sync
+mcnet upload
+```
+
+Everyone else gets the files with `git pull` and `mcnet fetch`. `mcnet deploy` includes them too.
+
+Run `mcnet upload` again whenever you add, edit or delete one of these files, and commit `bucket.json`. `validate` warns with `not-uploaded` if you forget.
+
+## Preview and remove unused files
 
 :::caution
-Pull the latest changes first. If a jar appears only in a commit you haven't pulled, `prune` may treat it as unused.
+Pull the latest changes first. If a file appears only in a commit you haven't pulled, `prune` may treat it as unused.
 :::
 
 ```sh

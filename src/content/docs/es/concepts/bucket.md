@@ -1,6 +1,6 @@
 ---
-title: El bucket de archivos jar
-description: Consulta dónde busca mcnet los archivos jar y cuándo conviene usar un bucket.
+title: El bucket
+description: Consulta dónde busca mcnet los archivos jar y otros archivos que no van en Git, y cuándo conviene usar un bucket.
 ---
 
 Git ignora los archivos jar. Cada entrada de `server.json` identifica un archivo por su hash SHA-256. Para encontrar una copia que coincida, mcnet consulta estas fuentes en orden.
@@ -25,6 +25,32 @@ Cada archivo se guarda en `jars/<sha256>.jar`. Los servidores que usan el mismo 
 - `mcnet fetch` restaura los archivos que faltan o cambiaron. Antes de escribir, debe encontrarlos todos. Detén el servidor o usa `--force`.
 - `mcnet validate --bucket` comprueba que el bucket tenga todos los archivos jar registrados, también los públicos que `--private-only` omite.
 
+## Archivos guardados en el bucket
+
+Una [regla `bucket`](/mcnet-docs/es/concepts/rules/) se aplica a los archivos que el servidor necesita y que no pueden ir en Git. `mcnet upload` guarda cada uno en `files/<sha256>` y anota su hash en `servers/<server>/bucket.json`, que debes incluir en un commit.
+
+```json
+{
+  "bucketVersion": 1,
+  "files": {
+    "plugins/BetterModel/models/demon_knight.bbmodel": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
+  }
+}
+```
+
+En un repositorio público, cualquiera puede ver los nombres y los hashes de `bucket.json`, pero no los archivos.
+
+mcnet recuerda la última versión que cada equipo subió o descargó. Así distingue un archivo que editaste de uno desactualizado.
+
+| Tu copia | `mcnet upload` | `mcnet fetch` |
+|---|---|---|
+| Nueva o editada | La sube | La conserva |
+| Eliminada | La quita de la red | La restaura |
+| Desactualizada | Se detiene | La reemplaza |
+| Editada aquí y en la red | Se detiene | La conserva |
+
+Si un archivo cambió en ambos lados, elimina el tuyo y ejecuta `mcnet fetch` para usar la versión de la red, o ejecuta `mcnet upload --force` para compartir la tuya.
+
 ## Eliminar archivos que ya no usas
 
-`mcnet prune` pide confirmación antes de eliminar archivos que ningún servidor usa. Se detiene si no puede leer un servidor o si no hay archivos registrados. Conserva los que subiste hace menos de `--min-age` días (1 por defecto) por si otro equipo los agregó en un commit que aún no descargaste.
+`mcnet prune` pide confirmación antes de eliminar los archivos jar que ningún servidor usa y los que no aparecen en ningún `bucket.json`. Se detiene si no puede leer un servidor o si no hay archivos registrados. Conserva los que subiste hace menos de `--min-age` días (1 por defecto) por si otro equipo los agregó en un commit que aún no descargaste.

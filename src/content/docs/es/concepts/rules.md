@@ -3,7 +3,15 @@ title: Reglas y .gitignore
 description: Elige qué archivos incluir en Git y comprueba qué regla se aplica a cada uno.
 ---
 
-Dentro de `files/`, usa `git` para los archivos que quieres guardar en el repositorio e `ignore` para los datos locales, como mundos, registros y datos de plugins. Define las reglas del servidor en `server.rules.json` y las de cada plugin en su manifiesto.
+Cada regla envía los archivos de `files/` que coinciden con su ruta a uno de tres destinos.
+
+| Destino | Para qué usarlo |
+|---|---|
+| `git` | Configuraciones y otros textos que quieres guardar en el repositorio |
+| `ignore` | Datos locales, como mundos, registros y datos de plugins |
+| `bucket` | Archivos que el servidor necesita y que no pueden ir en Git, como modelos y texturas comprados |
+
+Los archivos con destino `bucket` quedan fuera de Git y se comparten mediante [tu bucket](/mcnet-docs/es/guides/bucket/#comparte-archivos-que-no-pueden-ir-en-git). Define las reglas del servidor en `server.rules.json` y las de cada plugin en su manifiesto.
 
 ## Coloca primero las excepciones
 
@@ -32,7 +40,7 @@ Al final de una ruta, `**` requiere al menos un segmento adicional. Por ejemplo,
 
 ## Archivos que no dependen de las reglas
 
-mcnet siempre incluye el `.gitignore` generado. Excluye los archivos jar porque los identifica por su hash. También excluye los archivos `.env`, `.git` y sus propios archivos temporales.
+mcnet siempre incluye el `.gitignore` generado. Excluye los archivos jar porque los identifica por su hash, aunque estén en una carpeta con una regla `bucket`. También excluye los archivos `.env`, `.git` y los que usa mcnet internamente.
 
 ## Aplica los cambios
 
