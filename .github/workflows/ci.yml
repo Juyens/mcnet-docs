@@ -1,7 +1,10 @@
 name: CI
 
+# Once per change, in the pull request to develop. The one to main carries the
+# same commits, and publishing builds the site again.
 on:
   pull_request:
+    branches: [develop]
 
 permissions:
   contents: read

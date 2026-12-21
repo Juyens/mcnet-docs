@@ -25,7 +25,7 @@ Las variables de entorno tienen prioridad sobre `.env`. Guarda las credenciales 
 ## Prueba el acceso y sube los archivos
 
 ```sh
-mcnet check --write
+mcnet bucket check --write
 mcnet upload
 mcnet validate --bucket
 ```
@@ -69,12 +69,12 @@ Cada vez que agregues, edites o elimines uno de estos archivos, vuelve a ejecuta
 ## Revisa y elimina los archivos en desuso
 
 :::caution
-Descarga primero los últimos cambios del repositorio. Si un archivo solo aparece en un commit que aún no tienes, `prune` puede considerarlo en desuso.
+Descarga primero los últimos cambios del repositorio. Si un archivo solo aparece en un commit que aún no tienes, `bucket prune` puede considerarlo en desuso.
 :::
 
 ```sh
-mcnet prune --dry-run
-mcnet prune
+mcnet bucket prune --dry-run
+mcnet bucket prune
 ```
 
 Revisa la lista del primer comando antes de confirmar la eliminación.

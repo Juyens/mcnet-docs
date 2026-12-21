@@ -57,9 +57,10 @@ En tus scripts, compara el campo `code` porque el texto del mensaje puede cambia
 | `rules sync` | `servers` |
 | `rules explain` | `server`, `path`, `destination`, `reason` y, si se aplicó una regla, `rule`, `manifest`, `owner`, `position` |
 | `run` | `server`, `command`, `exitCode` (`null` si el servidor no se ejecutó) |
-| `check` | `bucket`, `jars` (objetos del bucket), `write` (`true` o `null` si no se solicitó la prueba) |
+| `bucket list` | `server`, `path`, `jars` y `files` (cada elemento incluye `path`, `servers`, `sha256`, `size`, `rule`), `unused` (cada elemento incluye `key`, `size`; es `null` si pides un solo servidor o carpeta) |
+| `bucket check` | `bucket`, `jars` (objetos del bucket), `write` (`true` o `null` si no se solicitó la prueba) |
 | `upload` | `uploaded` (hashes), `present` (cantidad) |
-| `prune` | `deleted` (hashes), `bytes`, `young` (cantidad) |
+| `bucket prune` | `deleted` (hashes), `bytes`, `young` (cantidad) |
 | `deploy` | `source`, `to`, `servers` (cada elemento incluye `server`, `target`, `files`, `jars`, `secrets`, `moved`) |
 | `validate` | `servers`, `noRule` (archivos sin regla agrupados por servidor y luego por carpeta) |
 | `version` | `version`, `os`, `arch` |
