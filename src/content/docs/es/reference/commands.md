@@ -39,28 +39,30 @@ Lista los servidores con su versión de Minecraft, su plataforma (`LOADER`) y la
 
 ```console
 $ mcnet server list
-NAME      MINECRAFT  LOADER   PLUGINS
-lobby     26.3       paper    4
-survival  26.3       not set  37
+NAME      MINECRAFT  LOADER    PLUGINS
+lobby     26.3       paper     4
+proxy     proxy      velocity  3
+survival  26.3       not set   37
 ```
 
 ## server add
 
 ```
-mcnet server add <name> --minecraft <version> --runtime <file>... [--loader <loader>] [--from <server>]
+mcnet server add <name> (--minecraft <version> | --proxy) --runtime <file | papermc:<project>[@<version>]>... [--loader <loader>] [--from <server>]
 ```
 
 | Opción | Uso |
 |---|---|
-| `--runtime <file>` | Indica al menos un archivo de inicio. Repite la opción para agregar más. mcnet copia cada archivo a `files/` y registra su hash. Agrega los plugins por separado. |
-| `--minecraft <version>` | Obligatoria. Versión de Minecraft. Para un proxy, usa la de los servidores que conecta. |
-| `--loader <loader>` | Plataforma que carga los plugins, como `paper` o `velocity`. `plugin add` la usa con Modrinth. |
+| `--runtime <file>` | Indica al menos un archivo de inicio, o `papermc:<project>` para descargar la compilación estable más reciente de PaperMC. Repite la opción para agregar más. mcnet copia cada archivo a `files/` y registra su hash. Agrega los plugins por separado. |
+| `--minecraft <version>` | Versión de Minecraft. Es obligatoria a menos que uses `--proxy` o `--from`. |
+| `--proxy` | Crea un proxy, como Velocity, que no tiene versión de Minecraft. |
+| `--loader <loader>` | Plataforma que carga los plugins, como `paper` o `velocity`. `plugin add` la usa con Modrinth. Con `papermc:` es el proyecto, a menos que indiques otra. |
 | `--from <server>` | Copia los plugins, los manifiestos y los archivos `git` de otro servidor. Hereda su versión de Minecraft y su plataforma a menos que indiques otras. |
 
 ## server import
 
 ```
-mcnet server import <folder> --runtime <file>... [--name <name>] [--minecraft <version>] [--loader <loader>]
+mcnet server import <folder> --runtime <file>... [--name <name>] [--minecraft <version> | --proxy] [--loader <loader>]
 ```
 
 [Importa un servidor](/mcnet-docs/es/guides/import/) para copiar su carpeta, registrar los archivos de inicio y los plugins, y crear manifiestos vacíos. El servidor toma el nombre de la carpeta a menos que uses `--name`.

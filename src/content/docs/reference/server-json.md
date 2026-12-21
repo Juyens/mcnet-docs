@@ -36,7 +36,8 @@ Open `servers/<server>/server.json` to check which files mcnet expects. Each SHA
 | `$schema` | no | The schema, for editors. |
 | `serverVersion` | yes | The format version, `1`. |
 | `name` | yes | The server name. It must match the folder. |
-| `minecraft` | no | The Minecraft version. `server add` always writes it. |
+| `minecraft` | no | The Minecraft version. A proxy has none. |
+| `proxy` | no | `true` for a proxy, such as Velocity. |
 | `loader` | no | The software that loads the plugins, with its Modrinth name, such as `paper` or `velocity`. |
 | `runtime` | yes | Pinned files the server needs that are not plugins. Can be empty. |
 | `plugins` | yes | Pinned plugin jars. Can be empty. |

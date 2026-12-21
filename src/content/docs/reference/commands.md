@@ -39,28 +39,30 @@ List the servers with their Minecraft version, loader and number of plugins.
 
 ```console
 $ mcnet server list
-NAME      MINECRAFT  LOADER   PLUGINS
-lobby     26.3       paper    4
-survival  26.3       not set  37
+NAME      MINECRAFT  LOADER    PLUGINS
+lobby     26.3       paper     4
+proxy     proxy      velocity  3
+survival  26.3       not set   37
 ```
 
 ## server add
 
 ```
-mcnet server add <name> --minecraft <version> --runtime <file>... [--loader <loader>] [--from <server>]
+mcnet server add <name> (--minecraft <version> | --proxy) --runtime <file | papermc:<project>[@<version>]>... [--loader <loader>] [--from <server>]
 ```
 
 | Option | Meaning |
 |---|---|
-| `--runtime <file>` | Supply at least one startup file. Repeat for additional files. mcnet copies each into `files/` and pins it. Add plugins separately. |
-| `--minecraft <version>` | Required. The Minecraft version. For a proxy, use the one of the servers behind it. |
-| `--loader <loader>` | The software that loads the plugins, such as `paper` or `velocity`. `plugin add` uses it for Modrinth. |
+| `--runtime <file>` | Supply at least one startup file, or `papermc:<project>` to download the newest stable build from PaperMC. Repeat for additional files. mcnet copies each into `files/` and pins it. Add plugins separately. |
+| `--minecraft <version>` | The Minecraft version. Required unless you use `--proxy` or `--from`. |
+| `--proxy` | Create a proxy, such as Velocity, which has no Minecraft version. |
+| `--loader <loader>` | The software that loads the plugins, such as `paper` or `velocity`. `plugin add` uses it for Modrinth. With `papermc:`, it is the project unless you give one. |
 | `--from <server>` | Copy that server's plugins, manifests and `git` files. Its Minecraft version and loader are used unless you give others. |
 
 ## server import
 
 ```
-mcnet server import <folder> --runtime <file>... [--name <name>] [--minecraft <version>] [--loader <loader>]
+mcnet server import <folder> --runtime <file>... [--name <name>] [--minecraft <version> | --proxy] [--loader <loader>]
 ```
 
 [Import a server](/mcnet-docs/guides/import/) to copy its folder, pin startup files and plugins, and create empty manifests. The folder name becomes the server name unless you specify `--name`.

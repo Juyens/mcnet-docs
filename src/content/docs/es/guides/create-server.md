@@ -14,16 +14,24 @@ cd my-network
 
 ## Agrega Paper
 
-Descarga el archivo jar del servidor. En este ejemplo usamos `paper-26.3-277.jar`. Repite `--runtime` por cada archivo de inicio, salvo los plugins. `--minecraft` es obligatoria y `--loader` es opcional.
+Crea el servidor con su nombre, la versión de Minecraft y el archivo de inicio. Con `papermc:paper`, mcnet descarga la compilación estable más reciente de Paper y guarda su `url` para que otros equipos puedan obtenerla.
 
 ```console
-$ mcnet server add survival --minecraft 26.3 --runtime ../paper-26.3-277.jar --loader paper
-      Copied servers/survival/files/paper-26.3-277.jar
+$ mcnet server add survival --minecraft 26.3 --runtime papermc:paper
+      Copied servers/survival/files/paper-26.3-277.jar from papermc:paper
      Created manifests/survival/server.rules.json (no rules yet)
       Pinned paper-26.3-277.jar in servers/survival/server.json
      Created servers/survival/server.json
      Created servers/survival/files/.gitignore
     Finished 5 changes
+```
+
+Para usar un jar que ya tienes, indica su ruta, por ejemplo `--runtime ../server.jar --loader paper`. Repite `--runtime` por cada archivo de inicio, salvo los plugins.
+
+Para un proxy, usa `--proxy` en lugar de `--minecraft`.
+
+```sh
+mcnet server add proxy --proxy --runtime papermc:velocity
 ```
 
 El servidor se ejecuta en `servers/survival/files/`. En `server.json` encontrarás el hash SHA-256 del jar. El valor depende del archivo que descargaste.
@@ -38,14 +46,16 @@ El servidor se ejecuta en `servers/survival/files/`. En `server.json` encontrar�
   "runtime": [
     {
       "path": "paper-26.3-277.jar",
-      "sha256": "081ed9e93594efaed9a6c74f108d39902fa8a7245cd365fb157ddcf513af52c1"
+      "version": "26.3-277",
+      "sha256": "081ed9e93594efaed9a6c74f108d39902fa8a7245cd365fb157ddcf513af52c1",
+      "url": "https://fill-data.papermc.io/v1/objects/081ed9e93594efaed9a6c74f108d39902fa8a7245cd365fb157ddcf513af52c1/paper-26.3-277.jar"
     }
   ],
   "plugins": []
 }
 ```
 
-Git ignora los archivos jar. Agrega un enlace público de descarga en el campo `"url"` de la entrada de `runtime` o [sube el archivo a un bucket](/mcnet-docs/es/guides/bucket/). Así `mcnet fetch` y `mcnet deploy` podrán obtenerlo desde otro equipo.
+Git ignora los archivos jar. `papermc:` ya guarda una `url`, así que `mcnet fetch` y `mcnet deploy` pueden obtener el jar en otro equipo. Si el jar es tuyo, agrega un enlace público de descarga en el campo `"url"` de su entrada de `runtime` o [súbelo a un bucket](/mcnet-docs/es/guides/bucket/).
 
 Para reutilizar los plugins, los manifiestos y los archivos `git` de `survival`, elige otro nombre para el nuevo servidor y agrega `--from survival`.
 

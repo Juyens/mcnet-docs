@@ -54,7 +54,7 @@ Match on `code` in your script because the message text can change.
 | Command | Fields |
 |---|---|
 | `init` | `root` |
-| `server list` | `servers` (each with `name`, `minecraft`, `loader`, `plugins`; `null` when not set) |
+| `server list` | `servers` (each with `name`, `minecraft`, `proxy`, `loader`, `plugins`; `null` when not set) |
 | `server import` | `server`, `files`, `plugins` (count) |
 | `plugin add`, `update`, `remove` | `server`, `plugin`, `version`, `path`, `sha256`, `url`, `previous` (`version`, `path`, `sha256`, or `null`) |
 | `rules sync` | `servers` |
