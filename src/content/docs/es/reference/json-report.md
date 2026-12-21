@@ -54,6 +54,7 @@ En tus scripts, compara el campo `code` porque el texto del mensaje puede cambia
 | Comando | Campos |
 |---|---|
 | `init` | `root` |
+| `server list` | `servers` (cada elemento incluye `name`, `minecraft`, `loader`, `plugins`; `null` si no está definido) |
 | `server import` | `server`, `files`, `plugins` (cantidad) |
 | `plugin add`, `update`, `remove` | `server`, `plugin`, `version`, `path`, `sha256`, `url`, `previous` (`version`, `path`, `sha256` o `null`) |
 | `rules sync` | `servers` |

@@ -29,22 +29,38 @@ mcnet init [folder]
 
 Create a network in the current folder or the folder you specify. Running this again refreshes the schemas and keeps your existing `.gitignore`, `.gitattributes` and `.env.example`.
 
+## server list
+
+```
+mcnet server list
+```
+
+List the servers with their Minecraft version, loader and number of plugins.
+
+```console
+$ mcnet server list
+NAME      MINECRAFT  LOADER   PLUGINS
+lobby     26.3       paper    4
+survival  26.3       not set  37
+```
+
 ## server add
 
 ```
-mcnet server add <name> --runtime <file>... [--minecraft <version>] [--from <server>]
+mcnet server add <name> --minecraft <version> --runtime <file>... [--loader <loader>] [--from <server>]
 ```
 
 | Option | Meaning |
 |---|---|
 | `--runtime <file>` | Supply at least one startup file. Repeat for additional files. mcnet copies each into `files/` and pins it. Add plugins separately. |
-| `--minecraft <version>` | The Minecraft version. Leave it out for a proxy. |
-| `--from <server>` | Copy that server's plugins, manifests and `git` files. Its Minecraft version is used unless you give one. |
+| `--minecraft <version>` | Required. The Minecraft version. For a proxy, use the one of the servers behind it. |
+| `--loader <loader>` | The software that loads the plugins, such as `paper` or `velocity`. `plugin add` uses it for Modrinth. |
+| `--from <server>` | Copy that server's plugins, manifests and `git` files. Its Minecraft version and loader are used unless you give others. |
 
 ## server import
 
 ```
-mcnet server import <folder> --runtime <file>... [--name <name>] [--minecraft <version>]
+mcnet server import <folder> --runtime <file>... [--name <name>] [--minecraft <version>] [--loader <loader>]
 ```
 
 [Import a server](/mcnet-docs/guides/import/) to copy its folder, pin startup files and plugins, and create empty manifests. The folder name becomes the server name unless you specify `--name`.
@@ -69,7 +85,7 @@ mcnet plugin update <jar | modrinth:<project>[@<version>]> --server <name> [opti
 | `--server <name>` | Required. |
 | `--name <name>` | The plugin name, for a jar without a descriptor. |
 | `--version <version>` | Supply the version if the jar doesn't specify one. |
-| `--loader <loader>` | The Modrinth loader, such as `paper` or `velocity`. Required with `modrinth:`, not allowed with a file. |
+| `--loader <loader>` | The Modrinth loader, such as `paper` or `velocity`. Required with `modrinth:` if `server.json` has no `loader`. Not allowed with a file. |
 
 Use `add` to pin a plugin. It creates a manifest only if one doesn't exist. Use `update` to replace the jar and keep the manifest.
 

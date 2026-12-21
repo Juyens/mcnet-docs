@@ -11,6 +11,7 @@ Abre `servers/<server>/server.json` para ver qué archivos espera encontrar mcne
   "serverVersion": 1,
   "name": "survival",
   "minecraft": "26.3",
+  "loader": "paper",
   "runtime": [
     {
       "path": "paper.jar",
@@ -35,7 +36,8 @@ Abre `servers/<server>/server.json` para ver qué archivos espera encontrar mcne
 | `$schema` | No | Esquema para el editor. |
 | `serverVersion` | Sí | Versión del formato, `1`. |
 | `name` | Sí | Nombre del servidor. Debe coincidir con la carpeta. |
-| `minecraft` | No | Versión de Minecraft. Omítela para un proxy. |
+| `minecraft` | No | Versión de Minecraft. `server add` siempre la escribe. |
+| `loader` | No | Plataforma que carga los plugins, con su nombre en Modrinth, como `paper` o `velocity`. |
 | `runtime` | Sí | Archivos de inicio registrados, salvo los plugins. La lista puede estar vacía. |
 | `plugins` | Sí | Archivos jar de los plugins registrados. La lista puede estar vacía. |
 

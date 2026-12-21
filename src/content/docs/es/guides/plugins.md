@@ -22,7 +22,7 @@ mcnet plugin add modrinth:luckperms --server survival --loader paper
 mcnet plugin add modrinth:luckperms@5.5.95 --server survival --loader paper
 ```
 
-Elige el primer comando para instalar la versión estable más reciente compatible con tu plataforma y tu versión de Minecraft. Usa el segundo para indicar un ID o número de versión de Modrinth. Ambos requieren `--loader`.
+Elige el primer comando para instalar la versión estable más reciente compatible con tu plataforma y tu versión de Minecraft. Usa el segundo para indicar un ID o número de versión de Modrinth. Puedes omitir `--loader` si el `server.json` del servidor tiene un `loader`.
 
 ## Guarda la configuración del plugin
 

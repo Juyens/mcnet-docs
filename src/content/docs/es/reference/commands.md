@@ -29,22 +29,38 @@ mcnet init [folder]
 
 Crea una red en la carpeta actual o en la que indiques. Si repites el comando, mcnet actualiza los esquemas y conserva tus archivos `.gitignore`, `.gitattributes` y `.env.example`.
 
+## server list
+
+```
+mcnet server list
+```
+
+Lista los servidores con su versión de Minecraft, su plataforma (`LOADER`) y la cantidad de plugins.
+
+```console
+$ mcnet server list
+NAME      MINECRAFT  LOADER   PLUGINS
+lobby     26.3       paper    4
+survival  26.3       not set  37
+```
+
 ## server add
 
 ```
-mcnet server add <name> --runtime <file>... [--minecraft <version>] [--from <server>]
+mcnet server add <name> --minecraft <version> --runtime <file>... [--loader <loader>] [--from <server>]
 ```
 
 | Opción | Uso |
 |---|---|
 | `--runtime <file>` | Indica al menos un archivo de inicio. Repite la opción para agregar más. mcnet copia cada archivo a `files/` y registra su hash. Agrega los plugins por separado. |
-| `--minecraft <version>` | Versión de Minecraft. Omítela para un proxy. |
-| `--from <server>` | Copia los plugins, los manifiestos y los archivos `git` de otro servidor. Hereda su versión de Minecraft a menos que indiques otra. |
+| `--minecraft <version>` | Obligatoria. Versión de Minecraft. Para un proxy, usa la de los servidores que conecta. |
+| `--loader <loader>` | Plataforma que carga los plugins, como `paper` o `velocity`. `plugin add` la usa con Modrinth. |
+| `--from <server>` | Copia los plugins, los manifiestos y los archivos `git` de otro servidor. Hereda su versión de Minecraft y su plataforma a menos que indiques otras. |
 
 ## server import
 
 ```
-mcnet server import <folder> --runtime <file>... [--name <name>] [--minecraft <version>]
+mcnet server import <folder> --runtime <file>... [--name <name>] [--minecraft <version>] [--loader <loader>]
 ```
 
 [Importa un servidor](/mcnet-docs/es/guides/import/) para copiar su carpeta, registrar los archivos de inicio y los plugins, y crear manifiestos vacíos. El servidor toma el nombre de la carpeta a menos que uses `--name`.
@@ -69,7 +85,7 @@ mcnet plugin update <jar | modrinth:<project>[@<version>]> --server <name> [opti
 | `--server <name>` | Nombre del servidor. Es obligatorio. |
 | `--name <name>` | Nombre del plugin si el jar no tiene descriptor. |
 | `--version <version>` | Versión del plugin si el jar no la indica. |
-| `--loader <loader>` | Plataforma de Modrinth, como `paper` o `velocity`. Es obligatoria con `modrinth:` y no se admite con archivos locales. |
+| `--loader <loader>` | Plataforma de Modrinth, como `paper` o `velocity`. Es obligatoria con `modrinth:` si `server.json` no tiene `loader`. No se admite con archivos locales. |
 
 Usa `add` para registrar un plugin. Solo crea el manifiesto si aún no existe. Usa `update` para reemplazar el jar y conservar el manifiesto.
 

@@ -14,10 +14,10 @@ cd my-network
 
 ## Agrega Paper
 
-Descarga el archivo jar del servidor. En este ejemplo usamos `paper-26.3-277.jar`. Repite `--runtime` por cada archivo de inicio, salvo los plugins. Para un proxy, omite `--minecraft`.
+Descarga el archivo jar del servidor. En este ejemplo usamos `paper-26.3-277.jar`. Repite `--runtime` por cada archivo de inicio, salvo los plugins. `--minecraft` es obligatoria y `--loader` es opcional.
 
 ```console
-$ mcnet server add survival --runtime ../paper-26.3-277.jar --minecraft 26.3
+$ mcnet server add survival --minecraft 26.3 --runtime ../paper-26.3-277.jar --loader paper
       Copied servers/survival/files/paper-26.3-277.jar
      Created manifests/survival/server.rules.json (no rules yet)
       Pinned paper-26.3-277.jar in servers/survival/server.json
@@ -34,6 +34,7 @@ El servidor se ejecuta en `servers/survival/files/`. En `server.json` encontrar√
   "serverVersion": 1,
   "name": "survival",
   "minecraft": "26.3",
+  "loader": "paper",
   "runtime": [
     {
       "path": "paper-26.3-277.jar",
