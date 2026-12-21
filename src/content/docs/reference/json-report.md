@@ -61,7 +61,7 @@ Match on `code` in your script because the message text can change.
 | `rules explain` | `server`, `path`, `destination`, `reason`; when a rule decides, also `rule`, `manifest`, `owner`, `position` |
 | `run` | `server`, `command`, `exitCode` (`null` if the server did not run) |
 | `bucket list` | `server`, `path`, `jars` and `files` (each with `path`, `servers`, `sha256`, `size`, `rule`), `unused` (each with `key`, `size`, or `null` when you ask for one server or folder) |
-| `bucket check` | `bucket`, `jars` and `files` (objects in the bucket), `unused` (count, or `null` if a server can't be read), `write` (`true`, or `null` when not asked) |
+| `bucket status` | `bucket`, `endpoint`, `prefix`, `write` and `delete` (`true`, `false`, or `null` when not tried), `objects`, `bytes`, `unused` and `missing` (counts, or `null` if a server can't be read) |
 | `upload` | `uploaded` (hashes), `present` (count) |
 | `bucket prune` | `deleted` (hashes), `bytes`, `young` (count) |
 | `deploy` | `source`, `to`, `servers` (each with `server`, `target`, `files`, `jars`, `secrets`, `moved`) |

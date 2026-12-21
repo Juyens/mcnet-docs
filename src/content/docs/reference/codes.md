@@ -21,8 +21,8 @@ Look for the code in brackets after the message level, as in `warning[no-rule]`.
 | `file-missing` | error, info | A file listed in `bucket.json` that is not on this machine or cannot be obtained. |
 | `file-outdated` | error, warning | A bucket file older than the one in the network. |
 | `file-conflict` | error, warning | A bucket file that changed both here and in the network. |
-| `file-not-in-bucket` | error | A file listed in `bucket.json` that the bucket does not have, with `bucket check`. |
-| `bucket-unused` | warning | Files in the bucket that no server uses, with `bucket check`. |
+| `file-not-in-bucket` | error | A file listed in `bucket.json` that the bucket does not have, with `bucket status`. |
+| `bucket-unused` | warning | Files in the bucket that no server uses, with `bucket status`. |
 | `source-failed` | error, warning | A source failed or returned a file with the wrong hash. |
 | `rule-unused` | warning, info | A rule that matches no file. |
 | `rule-shadowed` | warning, info | An earlier rule takes precedence or duplicates this one. |

@@ -21,8 +21,8 @@ Busca el código entre corchetes después del nivel del mensaje, como en `warnin
 | `file-missing` | error, info | Un archivo de `bucket.json` no está en este equipo o no se pudo obtener. |
 | `file-outdated` | error, warning | Un archivo del bucket es más antiguo que el de la red. |
 | `file-conflict` | error, warning | Un archivo del bucket cambió en este equipo y también en la red. |
-| `file-not-in-bucket` | error | Con `bucket check`, falta en el bucket un archivo de `bucket.json`. |
-| `bucket-unused` | warning | Con `bucket check`, hay archivos en el bucket que ningún servidor usa. |
+| `file-not-in-bucket` | error | Con `bucket status`, falta en el bucket un archivo de `bucket.json`. |
+| `bucket-unused` | warning | Con `bucket status`, hay archivos en el bucket que ningún servidor usa. |
 | `source-failed` | error, warning | Una fuente falló o devolvió un archivo con otro hash. |
 | `rule-unused` | warning, info | La regla no coincide con ningún archivo. |
 | `rule-shadowed` | warning, info | Una regla anterior tiene prioridad o es idéntica. |

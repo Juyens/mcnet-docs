@@ -156,13 +156,25 @@ mcnet bucket list [folder] [--server <name>]
 
 Show what the bucket holds, with the names your network gives it. Each jar has its own line, and the files of a `bucket` rule share one. Pass a folder, relative to `files/`, to see what is inside it. Add `--verbose` to list every file.
 
-## bucket check
+## bucket status
 
 ```
-mcnet bucket check [--write]
+mcnet bucket status
 ```
 
-Test list access to the bucket, warn about files no server uses and report bucket files that are missing. Add `--write` to store, read and delete a test object.
+Show the bucket's name and endpoint, whether mcnet can read, write and delete there, how much it holds, and how many files no server uses or are missing. It stores and deletes a small test object, unless you add `--dry-run`. A key that can only read shows `Write  no`.
+
+```console
+$ mcnet bucket status
+Bucket    my-network-jars
+Endpoint  https://<account-id>.r2.cloudflarestorage.com
+Read      ok
+Write     ok
+Delete    ok
+Holds     1536 files, 90.9 MB
+Unused    none
+Missing   none
+```
 
 ## bucket prune
 
