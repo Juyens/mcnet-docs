@@ -48,6 +48,8 @@ On Windows, the previous version stays next to it as `mcnet.exe.old` until the n
 
 If mcnet is in a folder that needs administrator permissions, run the command with them.
 
+When a newer version exists, mcnet says so after the command you run in a terminal. It asks GitHub once a day at most. To turn this off, set the environment variable `MCNET_NO_UPDATE_NOTICE` to `1`.
+
 ## What else you need
 
 Install Git to track changes and deploy from a Git URL. Install Java to run Minecraft. mcnet uses the command you give it to start the server.

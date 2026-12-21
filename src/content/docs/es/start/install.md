@@ -48,6 +48,8 @@ En Windows, la versión anterior queda al lado como `mcnet.exe.old` hasta la sig
 
 Si mcnet está en una carpeta que requiere permisos de administrador, ejecuta el comando con esos permisos.
 
+Cuando hay una versión nueva, mcnet te avisa al terminar cualquier comando que ejecutes en una terminal. Consulta GitHub como máximo una vez al día. Para desactivar el aviso, define la variable de entorno `MCNET_NO_UPDATE_NOTICE` con el valor `1`.
+
 ## Qué más necesitas
 
 Instala Git para llevar un historial de los cambios y desplegar desde la URL de un repositorio. También necesitas Java para ejecutar Minecraft. mcnet inicia el servidor con el comando que le indiques.
