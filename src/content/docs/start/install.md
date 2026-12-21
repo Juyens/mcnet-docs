@@ -36,4 +36,18 @@ mcnet version
 
 You should see the version, operating system and architecture, for example `mcnet 0.1.0 (linux x86_64)`.
 
+## Update mcnet
+
+If you installed a release binary, version 0.2.0 or later can update itself.
+
+```sh
+mcnet upgrade
+```
+
+On Windows, the previous version stays next to it as `mcnet.exe.old` until the next upgrade. You can delete it.
+
+If mcnet is in a folder that needs administrator permissions, run the command with them.
+
+## What else you need
+
 Install Git to track changes and deploy from a Git URL. Install Java to run Minecraft. mcnet uses the command you give it to start the server.

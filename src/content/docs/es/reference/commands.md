@@ -121,13 +121,14 @@ Comprueba si puedes listar el contenido del bucket. Agrega `--write` para guarda
 ## upload
 
 ```
-mcnet upload [--server <name> | --all] [--force | --skip]
+mcnet upload [--server <name> | --all] [--force | --skip] [--private-only]
 ```
 
 | Opción | Uso |
 |---|---|
 | `--force` | Sube los archivos aunque ya estén en el bucket. |
 | `--skip` | Omite los archivos que faltan o cambiaron, muestra una advertencia y sube el resto. Por defecto, cualquiera de estos problemas detiene la operación. |
+| `--private-only` | Sube solo los archivos sin `url`, los que no se pueden descargar de otro lugar. |
 
 ## fetch
 
@@ -167,6 +168,14 @@ mcnet validate [--server <name> | --all] [--bucket]
 ```
 
 Revisa la red sin modificar archivos. Usa `--server` para omitir las comprobaciones generales de la red, como la del `.gitignore` de la raíz. Agrega `--bucket` para exigir una copia de cada jar registrado en el bucket.
+
+## upgrade
+
+```
+mcnet upgrade
+```
+
+Reemplaza mcnet por la última versión publicada en GitHub, después de comprobar su SHA-256. Puedes ejecutarlo desde cualquier carpeta. Agrega `--dry-run` para saber si hay una versión nueva sin instalarla.
 
 ## version
 
