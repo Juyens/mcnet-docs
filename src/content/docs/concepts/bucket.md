@@ -19,7 +19,7 @@ Each jar lives at `jars/<sha256>.jar`. Servers that use the same jar share one c
 
 ## Manage jars
 
-- `mcnet check` lists the bucket. Add `--write` to upload, read and delete a test object.
+- `mcnet bucket check` tests access to the bucket. Add `--write` to upload, read and delete a test object.
 - `mcnet upload` sends only missing jars. A missing or changed local file stops the upload unless you use `--skip`. Use `--force` to upload existing objects again.
 - `mcnet upload --private-only` leaves out jars with a `url`, such as those from Modrinth. You save space, but if a public download disappears, the bucket has no copy.
 - `mcnet fetch` restores missing or changed files. It must find them all before writing any. Stop the server first or use `--force`.
@@ -51,6 +51,25 @@ mcnet remembers the version each machine last uploaded or fetched, so it can tel
 
 If a file changed on both sides, delete yours and run `mcnet fetch` to take the network's version, or run `mcnet upload --force` to share yours.
 
+## See what the bucket holds
+
+The bucket only stores hashes. `mcnet bucket list` shows the names your network gives them.
+
+```console
+$ mcnet bucket list
+bucket my-network-jars: 90.9 MB
+
+Jars: 2 files, 65.7 MB
+  55.4 MB  plugins/MythicMobs.jar
+  10.3 MB  plugins/ProtocolLib.jar
+
+Files of bucket rules: 1475 files, 25.2 MB
+  16.0 MB    63 files  plugins/BetterModel/models/**
+   9.2 MB  1412 files  resourcepack-assets/**
+```
+
+To look inside a folder, pass it to the command, as in `mcnet bucket list resourcepack-assets`. If some files are not used by any server, the last line counts them.
+
 ## Remove unused files
 
-`mcnet prune` asks before deleting jars that no server pins and files that no `bucket.json` lists. It stops if it can't read a server or finds no pins. It keeps uploads younger than `--min-age` days (default 1) in case another machine has committed a change you haven't pulled yet.
+`mcnet bucket prune` asks before deleting jars that no server pins and files that no `bucket.json` lists. It stops if it can't read a server or finds no pins. It keeps uploads younger than `--min-age` days (default 1) in case another machine has committed a change you haven't pulled yet.

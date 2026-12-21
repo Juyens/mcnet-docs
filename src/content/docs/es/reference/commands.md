@@ -110,14 +110,6 @@ mcnet run --server <name> [--allow-missing] [--force] -- <command>...
 
 Ejecuta tu comando en `files/` con [los secretos ya incorporados](/mcnet-docs/es/concepts/secrets/).
 
-## check
-
-```
-mcnet check [--write]
-```
-
-Comprueba si puedes listar el contenido del bucket. Agrega `--write` para guardar, leer y eliminar un objeto de prueba.
-
 ## upload
 
 ```
@@ -138,10 +130,26 @@ mcnet fetch [--server <name> | --all] [--force]
 
 Recupera los archivos jar que faltan o cambiaron y los [archivos del bucket](/mcnet-docs/es/concepts/bucket/#archivos-guardados-en-el-bucket) que faltan o están desactualizados. Los obtiene de una copia local, del bucket o de la `url` del jar. Usa `--force` para escribir con el servidor en marcha.
 
-## prune
+## bucket list
 
 ```
-mcnet prune [--min-age <days>] [--yes]
+mcnet bucket list [folder] [--server <name> | --all]
+```
+
+Muestra lo que hay en el bucket con los nombres que tiene en tu red. Cada jar aparece en una línea y los archivos de una regla `bucket` se agrupan en otra. Indica una carpeta, relativa a `files/`, para ver su contenido. Agrega `--verbose` para listar todos los archivos.
+
+## bucket check
+
+```
+mcnet bucket check [--write]
+```
+
+Comprueba si puedes listar el contenido del bucket. Agrega `--write` para guardar, leer y eliminar un objeto de prueba.
+
+## bucket prune
+
+```
+mcnet bucket prune [--min-age <days>] [--yes]
 ```
 
 Confirma para borrar los archivos jar que ningún servidor usa y los que no aparecen en ningún `bucket.json`. Por defecto, mcnet conserva los que subiste hace menos de un día.

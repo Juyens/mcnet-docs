@@ -19,7 +19,7 @@ Cada archivo se guarda en `jars/<sha256>.jar`. Los servidores que usan el mismo 
 
 ## Administrar los archivos jar
 
-- `mcnet check` lista el contenido del bucket. Agrega `--write` para subir, leer y eliminar un objeto de prueba.
+- `mcnet bucket check` comprueba el acceso al bucket. Agrega `--write` para subir, leer y eliminar un objeto de prueba.
 - `mcnet upload` sube los archivos que faltan en el bucket. Si falta un archivo local o cambió, la operación se detiene a menos que uses `--skip`. Usa `--force` para volver a subir los que ya están en el bucket.
 - `mcnet upload --private-only` omite los archivos que tienen `url`, como los de Modrinth. Ahorras espacio, pero si una descarga pública desaparece, el bucket no tendrá una copia.
 - `mcnet fetch` restaura los archivos que faltan o cambiaron. Antes de escribir, debe encontrarlos todos. Detén el servidor o usa `--force`.
@@ -51,6 +51,25 @@ mcnet recuerda la última versión que cada equipo subió o descargó. Así dist
 
 Si un archivo cambió en ambos lados, elimina el tuyo y ejecuta `mcnet fetch` para usar la versión de la red, o ejecuta `mcnet upload --force` para compartir la tuya.
 
+## Ver qué hay en el bucket
+
+El bucket solo guarda hashes. `mcnet bucket list` muestra los nombres que tienen en tu red.
+
+```console
+$ mcnet bucket list
+bucket my-network-jars: 90.9 MB
+
+Jars: 2 files, 65.7 MB
+  55.4 MB  plugins/MythicMobs.jar
+  10.3 MB  plugins/ProtocolLib.jar
+
+Files of bucket rules: 1475 files, 25.2 MB
+  16.0 MB    63 files  plugins/BetterModel/models/**
+   9.2 MB  1412 files  resourcepack-assets/**
+```
+
+Para ver el contenido de una carpeta, indícala en el comando, por ejemplo `mcnet bucket list resourcepack-assets`. Si hay archivos que ningún servidor usa, la última línea indica cuántos son.
+
 ## Eliminar archivos que ya no usas
 
-`mcnet prune` pide confirmación antes de eliminar los archivos jar que ningún servidor usa y los que no aparecen en ningún `bucket.json`. Se detiene si no puede leer un servidor o si no hay archivos registrados. Conserva los que subiste hace menos de `--min-age` días (1 por defecto) por si otro equipo los agregó en un commit que aún no descargaste.
+`mcnet bucket prune` pide confirmación antes de eliminar los archivos jar que ningún servidor usa y los que no aparecen en ningún `bucket.json`. Se detiene si no puede leer un servidor o si no hay archivos registrados. Conserva los que subiste hace menos de `--min-age` días (1 por defecto) por si otro equipo los agregó en un commit que aún no descargaste.
