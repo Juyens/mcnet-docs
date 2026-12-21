@@ -21,8 +21,9 @@ Cada archivo se guarda en `jars/<sha256>.jar`. Los servidores que usan el mismo 
 
 - `mcnet check` lista el contenido del bucket. Agrega `--write` para subir, leer y eliminar un objeto de prueba.
 - `mcnet upload` sube los archivos que faltan en el bucket. Si falta un archivo local o cambió, la operación se detiene a menos que uses `--skip`. Usa `--force` para volver a subir los que ya están en el bucket.
+- `mcnet upload --private-only` omite los archivos que tienen `url`, como los de Modrinth. Ahorras espacio, pero si una descarga pública desaparece, el bucket no tendrá una copia.
 - `mcnet fetch` restaura los archivos que faltan o cambiaron. Antes de escribir, debe encontrarlos todos. Detén el servidor o usa `--force`.
-- `mcnet validate --bucket` comprueba que el bucket tenga todos los archivos jar registrados.
+- `mcnet validate --bucket` comprueba que el bucket tenga todos los archivos jar registrados, también los públicos que `--private-only` omite.
 
 ## Eliminar archivos que ya no usas
 
