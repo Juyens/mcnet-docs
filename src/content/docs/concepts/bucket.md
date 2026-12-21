@@ -1,6 +1,6 @@
 ---
-title: The jar bucket
-description: Find out where mcnet gets jars and when you need a bucket.
+title: The bucket
+description: Find out where mcnet gets jars and other files kept out of Git, and when you need a bucket.
 ---
 
 Git skips jars. Instead, each entry in `server.json` pins a file by its SHA-256 hash. To find a matching copy, mcnet checks these sources in order.
@@ -25,6 +25,32 @@ Each jar lives at `jars/<sha256>.jar`. Servers that use the same jar share one c
 - `mcnet fetch` restores missing or changed files. It must find them all before writing any. Stop the server first or use `--force`.
 - `mcnet validate --bucket` checks that the bucket contains every pinned jar, including the public ones that `--private-only` leaves out.
 
-## Remove unused jars
+## Files kept in the bucket
 
-`mcnet prune` asks before deleting jars that no server pins. It stops if it can't read a server or finds no pins. It keeps uploads younger than `--min-age` days (default 1) in case another machine has committed a pin you haven't pulled yet.
+A [`bucket` rule](/mcnet-docs/concepts/rules/) covers files that the server needs but that can't go in Git. `mcnet upload` stores each one at `files/<sha256>` and writes its hash to `servers/<server>/bucket.json`, which you commit.
+
+```json
+{
+  "bucketVersion": 1,
+  "files": {
+    "plugins/BetterModel/models/demon_knight.bbmodel": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
+  }
+}
+```
+
+In a public repository, anyone can see the names and hashes in `bucket.json`, but not the files.
+
+mcnet remembers the version each machine last uploaded or fetched, so it can tell a file you edited from one that is out of date.
+
+| Your copy | `mcnet upload` | `mcnet fetch` |
+|---|---|---|
+| New or edited | Uploads it | Keeps it |
+| Deleted | Removes it from the network | Restores it |
+| Out of date | Stops | Replaces it |
+| Edited here and in the network | Stops | Keeps it |
+
+If a file changed on both sides, delete yours and run `mcnet fetch` to take the network's version, or run `mcnet upload --force` to share yours.
+
+## Remove unused files
+
+`mcnet prune` asks before deleting jars that no server pins and files that no `bucket.json` lists. It stops if it can't read a server or finds no pins. It keeps uploads younger than `--min-age` days (default 1) in case another machine has committed a change you haven't pulled yet.

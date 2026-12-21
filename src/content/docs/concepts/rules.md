@@ -3,7 +3,15 @@ title: Rules and .gitignore
 description: Choose which server files Git tracks and check which rule applies.
 ---
 
-Use `git` for files you want to track under `files/` and `ignore` for local data such as worlds, logs and plugin data. Write server rules in `server.rules.json` and plugin rules in each plugin's manifest.
+Each rule sends the files under `files/` that match its path to one of three places.
+
+| Destination | Use it for |
+|---|---|
+| `git` | Settings and other text you want to track in the repository |
+| `ignore` | Local data such as worlds, logs and plugin data |
+| `bucket` | Files the server needs that can't go in Git, such as purchased models and textures |
+
+Files sent to `bucket` stay out of Git and travel through [your bucket](/mcnet-docs/guides/bucket/#share-files-that-cant-go-in-git). Write server rules in `server.rules.json` and plugin rules in each plugin's manifest.
 
 ## Put exceptions first
 
@@ -32,7 +40,7 @@ At the end of a path, `**` needs at least one more segment. For example, `plugin
 
 ## Files with fixed behavior
 
-mcnet always includes the generated `.gitignore`. It excludes jars because it tracks them by hash. It also excludes `.env` files, `.git` and its own temporary files.
+mcnet always includes the generated `.gitignore`. It excludes jars because it tracks them by hash, even inside a folder that a `bucket` rule covers. It also excludes `.env` files, `.git` and its own files.
 
 ## Apply your changes
 

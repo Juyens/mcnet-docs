@@ -38,7 +38,7 @@ export default defineConfig({
             { label: 'The network repository', translations: { es: 'El repositorio de la red' }, slug: 'concepts/network' },
             { label: 'Rules and .gitignore', translations: { es: 'Reglas y .gitignore' }, slug: 'concepts/rules' },
             { label: 'Secrets and run', translations: { es: 'Secretos y run' }, slug: 'concepts/secrets' },
-            { label: 'The jar bucket', translations: { es: 'El bucket de archivos jar' }, slug: 'concepts/bucket' },
+            { label: 'The bucket', translations: { es: 'El bucket' }, slug: 'concepts/bucket' },
             { label: 'Deploy', translations: { es: 'Despliegue' }, slug: 'concepts/deploy' },
           ],
         },

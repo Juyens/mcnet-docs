@@ -126,9 +126,9 @@ mcnet upload [--server <name> | --all] [--force | --skip] [--private-only]
 
 | Option | Meaning |
 |---|---|
-| `--force` | Upload jars even if the bucket already has them. |
-| `--skip` | Warn about missing or changed jars and upload the rest. By default, either problem stops the upload. |
-| `--private-only` | Upload only the jars without a `url`, which can't be downloaded from anywhere else. |
+| `--force` | Upload files even if the bucket already has them, and share your copy of files that also changed in the network. |
+| `--skip` | Warn about files that can't be uploaded, such as missing or changed jars, and upload the rest. By default, any of them stops the upload. |
+| `--private-only` | Leave out jars with a `url`, which can be downloaded from somewhere else. |
 
 ## fetch
 
@@ -136,7 +136,7 @@ mcnet upload [--server <name> | --all] [--force | --skip] [--private-only]
 mcnet fetch [--server <name> | --all] [--force]
 ```
 
-Restore missing or changed files from a local copy, the bucket or the `url`. Use `--force` to write while the server runs.
+Restore jars that are missing or changed and [bucket files](/mcnet-docs/concepts/bucket/#files-kept-in-the-bucket) that are missing or out of date. They come from a local copy, the bucket or the jar's `url`. Use `--force` to write while the server runs.
 
 ## prune
 
@@ -144,7 +144,7 @@ Restore missing or changed files from a local copy, the bucket or the `url`. Use
 mcnet prune [--min-age <days>] [--yes]
 ```
 
-Confirm to delete jars that no server pins. By default, mcnet keeps uploads less than one day old.
+Confirm to delete jars that no server pins and files that no `bucket.json` lists. By default, mcnet keeps uploads less than one day old.
 
 ## deploy
 
@@ -167,7 +167,7 @@ See [deploy](/mcnet-docs/concepts/deploy/).
 mcnet validate [--server <name> | --all] [--bucket]
 ```
 
-Check the network without changing files. Use `--server` to skip network-wide checks such as the root `.gitignore`. Add `--bucket` to require a copy of every pinned jar in the bucket.
+Check the network without changing files. Use `--server` to skip network-wide checks such as the root `.gitignore`. Add `--bucket` to require a copy of every pinned jar and bucket file in the bucket.
 
 ## upgrade
 
