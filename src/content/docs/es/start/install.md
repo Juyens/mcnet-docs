@@ -46,6 +46,8 @@ mcnet upgrade
 
 En Windows, la versión anterior queda al lado como `mcnet.exe.old` hasta la siguiente actualización. Puedes borrarla.
 
+Después, ejecuta `mcnet init` en tu red y haz un commit de los cambios para que los editores reconozcan los campos nuevos. `mcnet validate` te lo recuerda con `schema-stale`.
+
 Si mcnet está en una carpeta que requiere permisos de administrador, ejecuta el comando con esos permisos.
 
 Cuando hay una versión nueva, mcnet te avisa al terminar cualquier comando que ejecutes en una terminal. Consulta GitHub como máximo una vez al día. Para desactivar el aviso, define la variable de entorno `MCNET_NO_UPDATE_NOTICE` con el valor `1`.

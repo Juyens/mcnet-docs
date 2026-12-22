@@ -46,6 +46,8 @@ mcnet upgrade
 
 On Windows, the previous version stays next to it as `mcnet.exe.old` until the next upgrade. You can delete it.
 
+Then run `mcnet init` in your network and commit the changes, so that editors know the new fields. `mcnet validate` reminds you with `schema-stale`.
+
 If mcnet is in a folder that needs administrator permissions, run the command with them.
 
 When a newer version exists, mcnet says so after the command you run in a terminal. It asks GitHub once a day at most. To turn this off, set the environment variable `MCNET_NO_UPDATE_NOTICE` to `1`.

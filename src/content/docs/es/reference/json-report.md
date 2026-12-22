@@ -56,6 +56,7 @@ En tus scripts, compara el campo `code` porque el texto del mensaje puede cambia
 | `init` | `root` |
 | `server list` | `servers` (cada elemento incluye `name`, `minecraft`, `proxy`, `loader`, `plugins`; `null` si no está definido) |
 | `server import` | `server`, `files`, `plugins` (cantidad) |
+| `server update` | `server`, `minecraft`, `loader`, `runtime` (archivos de inicio registrados) |
 | `plugin list` | `plugins` (cada elemento incluye `server`, `name`, `version`, `path`, `url`) |
 | `plugin add`, `update`, `remove` | `server`, `plugin`, `version`, `path`, `sha256`, `url`, `previous` (`version`, `path`, `sha256` o `null`) |
 | `rules sync` | `servers` |

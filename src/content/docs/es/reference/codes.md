@@ -32,6 +32,8 @@ Busca el código entre corchetes después del nivel del mensaje, como en `warnin
 | `jar-no-url` | warning, info | El archivo no tiene `url` ni copia en el bucket, o falló la búsqueda de la URL. |
 | `url-failed` | warning, info | La `url` de un jar no funciona. Es solo info si el jar está en el bucket. |
 | `manifest-empty` | warning | El manifiesto de un plugin que tiene carpeta no contiene reglas. |
+| `runtime-renamed` | warning | Un archivo, como un script de inicio, aún nombra el jar que reemplazó `server update`. |
+| `schema-stale` | warning | Un archivo de `schema/` no es el de tu versión de mcnet. Ejecuta `mcnet init` para actualizarlo. |
 | `jar-unpinned` | error | Hay un jar sin registrar en `plugins/`. |
 | `jar-duplicate` | error | Hay dos archivos jar del mismo plugin en `plugins/`. |
 | `jar-pin-mismatch` | error | El descriptor del jar indica otro plugin u otra versión. |
