@@ -75,6 +75,21 @@ mcnet server remove <name> [--yes]
 
 Detén el servidor primero. Al confirmar, mcnet borra `servers/<name>/` y `manifests/<name>/`, incluidos los datos de los mundos.
 
+## plugin list
+
+```
+mcnet plugin list [--server <name>]
+```
+
+Lista los plugins registrados de todos los servidores, o de uno con `--server`. `SOURCE` es el sitio de la `url` del plugin. Los que muestran `no url` vienen del bucket o solo están en tu equipo; `mcnet validate --sources` te dice cuáles.
+
+```console
+$ mcnet plugin list --server survival
+NAME       VERSION  SOURCE
+LuckPerms  5.5.95   cdn.modrinth.com
+Vegas      3.1.0    no url
+```
+
 ## plugin add, plugin update
 
 ```
