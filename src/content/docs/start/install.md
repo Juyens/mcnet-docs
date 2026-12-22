@@ -34,7 +34,7 @@ Move the renamed file to a folder in your `PATH`.
 mcnet version
 ```
 
-You should see the version, operating system and architecture, for example `mcnet 0.5.0 (linux x86_64)`.
+You should see the version, operating system and architecture, for example `mcnet 0.6.0 (linux x86_64)`.
 
 ## Update mcnet
 
@@ -45,6 +45,8 @@ mcnet upgrade
 ```
 
 On Windows, the previous version stays next to it as `mcnet.exe.old` until the next upgrade. You can delete it.
+
+Then run `mcnet init` in your network and commit the changes, so that editors know the new fields. `mcnet validate` reminds you with `schema-stale`.
 
 If mcnet is in a folder that needs administrator permissions, run the command with them.
 

@@ -32,6 +32,8 @@ Look for the code in brackets after the message level, as in `warning[no-rule]`.
 | `jar-no-url` | warning, info | The file lacks both a `url` and a bucket copy, or the URL lookup failed. |
 | `url-failed` | warning, info | The `url` of a jar does not work. Only info when the bucket has the jar. |
 | `manifest-empty` | warning | The manifest of a plugin with a folder has no rules. |
+| `runtime-renamed` | warning | A file, such as a start script, still names the server jar that `server update` replaced. |
+| `schema-stale` | warning | A file in `schema/` is not the one of your mcnet version. Run `mcnet init` to refresh it. |
 | `jar-unpinned` | error | A jar in `plugins/` that no pin names. |
 | `jar-duplicate` | error | Two jars in `plugins/` for the same plugin. |
 | `jar-pin-mismatch` | error | A pinned jar whose descriptor names another plugin or version. |

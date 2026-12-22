@@ -62,10 +62,25 @@ mcnet server add <name> (--minecraft <version> | --proxy) --runtime <file | pape
 ## server import
 
 ```
-mcnet server import <folder> --runtime <file>... [--name <name>] [--minecraft <version> | --proxy] [--loader <loader>]
+mcnet server import <folder> (--minecraft <version> | --proxy) --runtime <file>... [--name <name>] [--loader <loader>]
 ```
 
 [Importa un servidor](/mcnet-docs/es/guides/import/) para copiar su carpeta, registrar los archivos de inicio y los plugins, y crear manifiestos vacíos. El servidor toma el nombre de la carpeta a menos que uses `--name`.
+
+## server update
+
+```
+mcnet server update <name> [--runtime <file | papermc:<project>[@<version>]>] [--minecraft <version>] [--loader <loader>] [--replace <file>]
+```
+
+Cambia el jar del servidor, la versión de Minecraft o la plataforma. Detén el servidor primero.
+
+```sh
+mcnet server update survival --minecraft 26.3 --runtime papermc:paper
+mcnet server update survival --loader paper
+```
+
+`--runtime` reemplaza el jar y elimina el anterior. Los mundos, los plugins y la configuración no cambian, así que comprueba que tus plugins admitan la versión nueva. mcnet te avisa con `runtime-renamed` de los scripts de inicio que aún nombran el jar anterior. Si el servidor tiene varios archivos de inicio, indica cuál reemplazar con `--replace`.
 
 ## server remove
 
@@ -74,6 +89,21 @@ mcnet server remove <name> [--yes]
 ```
 
 Detén el servidor primero. Al confirmar, mcnet borra `servers/<name>/` y `manifests/<name>/`, incluidos los datos de los mundos.
+
+## plugin list
+
+```
+mcnet plugin list [--server <name>]
+```
+
+Lista los plugins registrados de todos los servidores, o de uno con `--server`. `SOURCE` es el sitio de la `url` del plugin. Los que muestran `no url` vienen del bucket o solo están en tu equipo; `mcnet validate --sources` te dice cuáles.
+
+```console
+$ mcnet plugin list --server survival
+NAME       VERSION  SOURCE
+LuckPerms  5.5.95   cdn.modrinth.com
+Vegas      3.1.0    no url
+```
 
 ## plugin add, plugin update
 

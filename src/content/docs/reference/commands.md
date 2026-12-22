@@ -62,10 +62,25 @@ mcnet server add <name> (--minecraft <version> | --proxy) --runtime <file | pape
 ## server import
 
 ```
-mcnet server import <folder> --runtime <file>... [--name <name>] [--minecraft <version> | --proxy] [--loader <loader>]
+mcnet server import <folder> (--minecraft <version> | --proxy) --runtime <file>... [--name <name>] [--loader <loader>]
 ```
 
 [Import a server](/mcnet-docs/guides/import/) to copy its folder, pin startup files and plugins, and create empty manifests. The folder name becomes the server name unless you specify `--name`.
+
+## server update
+
+```
+mcnet server update <name> [--runtime <file | papermc:<project>[@<version>]>] [--minecraft <version>] [--loader <loader>] [--replace <file>]
+```
+
+Change the server jar, the Minecraft version or the loader. Stop the server first.
+
+```sh
+mcnet server update survival --minecraft 26.3 --runtime papermc:paper
+mcnet server update survival --loader paper
+```
+
+`--runtime` replaces the jar and deletes the old one. Worlds, plugins and settings stay as they are, so check that your plugins support the new version. mcnet warns with `runtime-renamed` about start scripts that still name the old jar. If the server has several startup files, use `--replace` to say which one.
 
 ## server remove
 
@@ -74,6 +89,21 @@ mcnet server remove <name> [--yes]
 ```
 
 Stop the server first. Once you confirm, mcnet deletes `servers/<name>/` and `manifests/<name>/`, including world data.
+
+## plugin list
+
+```
+mcnet plugin list [--server <name>]
+```
+
+List the pinned plugins of every server, or of one with `--server`. The source is the site of the plugin's `url`. A plugin with `no url` comes from the bucket, or exists only on your machine; `mcnet validate --sources` tells you which.
+
+```console
+$ mcnet plugin list --server survival
+NAME       VERSION  SOURCE
+LuckPerms  5.5.95   cdn.modrinth.com
+Vegas      3.1.0    no url
+```
 
 ## plugin add, plugin update
 

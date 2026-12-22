@@ -34,7 +34,7 @@ Mueve el archivo con su nuevo nombre a una carpeta de tu `PATH`.
 mcnet version
 ```
 
-Deberías ver la versión, el sistema operativo y la arquitectura, por ejemplo `mcnet 0.5.0 (linux x86_64)`.
+Deberías ver la versión, el sistema operativo y la arquitectura, por ejemplo `mcnet 0.6.0 (linux x86_64)`.
 
 ## Actualizar mcnet
 
@@ -45,6 +45,8 @@ mcnet upgrade
 ```
 
 En Windows, la versión anterior queda al lado como `mcnet.exe.old` hasta la siguiente actualización. Puedes borrarla.
+
+Después, ejecuta `mcnet init` en tu red y haz un commit de los cambios para que los editores reconozcan los campos nuevos. `mcnet validate` te lo recuerda con `schema-stale`.
 
 Si mcnet está en una carpeta que requiere permisos de administrador, ejecuta el comando con esos permisos.
 

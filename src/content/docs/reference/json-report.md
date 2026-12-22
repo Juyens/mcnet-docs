@@ -56,6 +56,8 @@ Match on `code` in your script because the message text can change.
 | `init` | `root` |
 | `server list` | `servers` (each with `name`, `minecraft`, `proxy`, `loader`, `plugins`; `null` when not set) |
 | `server import` | `server`, `files`, `plugins` (count) |
+| `server update` | `server`, `minecraft`, `loader`, `runtime` (the pinned startup files) |
+| `plugin list` | `plugins` (each with `server`, `name`, `version`, `path`, `url`) |
 | `plugin add`, `update`, `remove` | `server`, `plugin`, `version`, `path`, `sha256`, `url`, `previous` (`version`, `path`, `sha256`, or `null`) |
 | `rules sync` | `servers` |
 | `rules explain` | `server`, `path`, `destination`, `reason`; when a rule decides, also `rule`, `manifest`, `owner`, `position` |
