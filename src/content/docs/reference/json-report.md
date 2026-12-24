@@ -62,9 +62,10 @@ Match on `code` in your script because the message text can change.
 | `rules sync` | `servers` |
 | `rules explain` | `server`, `path`, `destination`, `reason`; when a rule decides, also `rule`, `manifest`, `owner`, `position` |
 | `run` | `server`, `command`, `exitCode` (`null` if the server did not run) |
-| `bucket list` | `server`, `path`, `jars` and `files` (each with `path`, `servers`, `sha256`, `size`, `rule`), `unused` (each with `key`, `size`, or `null` when you ask for one server or folder) |
+| `bucket list` | `server`, `path`, `jars`, `files` and `worlds` (each with `path`, `servers`, `sha256`, `size`, `rule`), `unused` (each with `key`, `size`, or `null` when you ask for one server or folder) |
 | `bucket status` | `bucket`, `endpoint`, `prefix`, `write` and `delete` (`true`, `false`, or `null` when not tried), `objects`, `bytes`, `unused` and `missing` (counts, or `null` if a server can't be read) |
 | `upload` | `uploaded` (hashes), `present` (count) |
+| `upload world`, `world install` | `server`, `world`, `sha256`, `files` (count), `bytes` (size of the zip); after an install that replaced a world, also `backup` |
 | `bucket prune` | `deleted` (hashes), `bytes`, `young` (count) |
 | `deploy` | `source`, `to`, `servers` (each with `server`, `target`, `files`, `jars`, `secrets`, `moved`) |
 | `validate` | `topics` (the questions answered), `servers`, `noRule` (files without a rule, by server and then by folder) |

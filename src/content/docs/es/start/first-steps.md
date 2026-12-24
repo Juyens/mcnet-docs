@@ -17,10 +17,11 @@ $ mcnet init my-network
      Created manifests/.gitkeep
      Created schema/server.schema.json
      Created schema/manifest.schema.json
+     Created schema/worlds.schema.json
      Created .gitignore
      Created .gitattributes
      Created .env.example
-    Finished 7 changes
+    Finished 8 changes
 $ cd my-network
 $ git init
 ```

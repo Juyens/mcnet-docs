@@ -17,11 +17,11 @@ Look for the code in brackets after the message level, as in `warning[no-rule]`.
 | `jar-hash-mismatch` | error, warning | A file that differs from its pin. |
 | `jar-missing` | error, warning, info | A pinned file that is not there or cannot be obtained. |
 | `jar-young` | info | Unused files `bucket prune` kept because they were uploaded recently. |
-| `not-uploaded` | warning | Files of a `bucket` rule that changed here and are not uploaded. |
+| `not-uploaded` | warning | Files of a `bucket` rule that changed here and are not uploaded, or a world of `world.rules.json` that was never uploaded. |
 | `file-missing` | error, info | A file listed in `bucket.json` that is not on this machine or cannot be obtained. |
 | `file-outdated` | error, warning | A bucket file older than the one in the network. |
 | `file-conflict` | error, warning | A bucket file that changed both here and in the network. |
-| `file-not-in-bucket` | error | A file listed in `bucket.json` that the bucket does not have, with `bucket status`. |
+| `file-not-in-bucket` | error | A file listed in `bucket.json` or a world listed in `worlds.json` that the bucket does not have, with `bucket status`. |
 | `bucket-unused` | warning | Files in the bucket that no server uses, with `bucket status`. |
 | `source-failed` | error, warning | A source failed or returned a file with the wrong hash. |
 | `rule-unused` | warning, info | A rule that matches no file. |
@@ -61,3 +61,4 @@ Use these codes to see what changed or what `--dry-run` would change. Look for t
 | `update` | Updated |
 | `write` | Wrote |
 | `deploy` | Deployed |
+| `install` | Installed |
