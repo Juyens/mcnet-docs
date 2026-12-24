@@ -62,9 +62,10 @@ En tus scripts, compara el campo `code` porque el texto del mensaje puede cambia
 | `rules sync` | `servers` |
 | `rules explain` | `server`, `path`, `destination`, `reason` y, si se aplicó una regla, `rule`, `manifest`, `owner`, `position` |
 | `run` | `server`, `command`, `exitCode` (`null` si el servidor no se ejecutó) |
-| `bucket list` | `server`, `path`, `jars` y `files` (cada elemento incluye `path`, `servers`, `sha256`, `size`, `rule`), `unused` (cada elemento incluye `key`, `size`; es `null` si pides un solo servidor o carpeta) |
+| `bucket list` | `server`, `path`, `jars`, `files` y `worlds` (cada elemento incluye `path`, `servers`, `sha256`, `size`, `rule`), `unused` (cada elemento incluye `key`, `size`; es `null` si pides un solo servidor o carpeta) |
 | `bucket status` | `bucket`, `endpoint`, `prefix`, `write` y `delete` (`true`, `false` o `null` si no se probó), `objects`, `bytes`, `unused` y `missing` (cantidades, o `null` si no se puede leer un servidor) |
 | `upload` | `uploaded` (hashes), `present` (cantidad) |
+| `upload world`, `world install` | `server`, `world`, `sha256`, `files` (cantidad), `bytes` (tamaño del zip); si la instalación reemplazó un mundo, también `backup` |
 | `bucket prune` | `deleted` (hashes), `bytes`, `young` (cantidad) |
 | `deploy` | `source`, `to`, `servers` (cada elemento incluye `server`, `target`, `files`, `jars`, `secrets`, `moved`) |
 | `validate` | `topics` (preguntas respondidas), `servers`, `noRule` (archivos sin regla agrupados por servidor y luego por carpeta) |

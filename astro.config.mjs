@@ -49,6 +49,7 @@ export default defineConfig({
             { label: 'Import an existing server', translations: { es: 'Importar un servidor existente' }, slug: 'guides/import' },
             { label: 'Add plugins', translations: { es: 'Agregar plugins' }, slug: 'guides/plugins' },
             { label: 'Set up the bucket', translations: { es: 'Configurar el bucket' }, slug: 'guides/bucket' },
+            { label: 'Move a world to production', translations: { es: 'Llevar un mundo a producción' }, slug: 'guides/worlds' },
             { label: 'Deploy to a VPS', translations: { es: 'Desplegar en un VPS' }, slug: 'guides/deploy-vps' },
           ],
         },

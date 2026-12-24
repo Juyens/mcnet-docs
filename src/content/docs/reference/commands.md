@@ -161,14 +161,20 @@ Start your command in `files/` with [secrets filled in](/mcnet-docs/concepts/sec
 ## upload
 
 ```
-mcnet upload [--server <name>] [--force | --skip] [--private-only]
+mcnet upload [--server <name>] [--force | --skip]
+mcnet upload plugins [--all] [--server <name>] [--force | --skip]
+mcnet upload world <name> [--server <name>] [--force]
 ```
+
+- `upload` sends the pinned jars without a `url` and the files of `bucket` rules.
+- `upload plugins` sends only the jars.
+- `upload world` sends a world of `world.rules.json` as a zip. The server must be stopped. See [Move a world to production](/mcnet-docs/guides/worlds/).
 
 | Option | Meaning |
 |---|---|
 | `--force` | Upload files even if the bucket already has them, and share your copy of files that also changed in the network. |
 | `--skip` | Warn about files that can't be uploaded, such as missing or changed jars, and upload the rest. By default, any of them stops the upload. |
-| `--private-only` | Leave out jars with a `url`, which can be downloaded from somewhere else. |
+| `--all` | Also send the jars with a `url`, which can be downloaded from somewhere else. |
 
 ## fetch
 
@@ -212,7 +218,20 @@ Missing   none
 mcnet bucket prune [--min-age <days>] [--yes]
 ```
 
-Confirm to delete jars that no server pins and files that no `bucket.json` lists. By default, mcnet keeps uploads less than one day old.
+Confirm to delete jars that no server pins, files that no `bucket.json` lists and worlds that no `worlds.json` lists. By default, mcnet keeps uploads less than one day old.
+
+## world install
+
+```
+mcnet world install <name> --to <folder> [--server <name>]
+```
+
+| Option | Meaning |
+|---|---|
+| `--to <folder>` | The folder that has one folder per server, as in `deploy`. Required. |
+| `--server <name>` | The server. Only needed when several declare the world. |
+
+Replace a [declared world](/mcnet-docs/guides/worlds/) of a server with the uploaded one. The server must be stopped. The previous world is moved to `.world-backups/` in the folder of `--to`.
 
 ## deploy
 

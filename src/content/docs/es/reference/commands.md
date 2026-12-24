@@ -161,14 +161,20 @@ Ejecuta tu comando en `files/` con [los secretos ya incorporados](/mcnet-docs/es
 ## upload
 
 ```
-mcnet upload [--server <name>] [--force | --skip] [--private-only]
+mcnet upload [--server <name>] [--force | --skip]
+mcnet upload plugins [--all] [--server <name>] [--force | --skip]
+mcnet upload world <name> [--server <name>] [--force]
 ```
+
+- `upload` sube los jar registrados sin `url` y los archivos de las reglas `bucket`.
+- `upload plugins` sube solo los jar.
+- `upload world` sube como zip un mundo de `world.rules.json`. El servidor debe estar detenido. Consulta [Llevar un mundo a producción](/mcnet-docs/es/guides/worlds/).
 
 | Opción | Uso |
 |---|---|
 | `--force` | Sube los archivos aunque ya estén en el bucket y comparte tu copia de los que también cambiaron en la red. |
 | `--skip` | Omite los archivos que no se pueden subir, como los jar que faltan o cambiaron, muestra una advertencia y sube el resto. Por defecto, cualquiera de estos problemas detiene la operación. |
-| `--private-only` | Omite los archivos jar que tienen `url`, porque se pueden descargar de otro lugar. |
+| `--all` | Sube también los archivos jar que tienen `url`, aunque se puedan descargar de otro lugar. |
 
 ## fetch
 
@@ -212,7 +218,20 @@ Missing   none
 mcnet bucket prune [--min-age <days>] [--yes]
 ```
 
-Confirma para borrar los archivos jar que ningún servidor usa y los que no aparecen en ningún `bucket.json`. Por defecto, mcnet conserva los que subiste hace menos de un día.
+Confirma para borrar los archivos jar que ningún servidor usa, los que no aparecen en ningún `bucket.json` y los mundos que no aparecen en ningún `worlds.json`. Por defecto, mcnet conserva los que subiste hace menos de un día.
+
+## world install
+
+```
+mcnet world install <name> --to <folder> [--server <name>]
+```
+
+| Opción | Uso |
+|---|---|
+| `--to <folder>` | La carpeta que tiene una carpeta por servidor, como en `deploy`. Obligatoria. |
+| `--server <name>` | El servidor. Solo hace falta cuando varios declaran el mundo. |
+
+Reemplaza un [mundo declarado](/mcnet-docs/es/guides/worlds/) de un servidor con el que se subió. El servidor debe estar detenido. El mundo anterior se mueve a `.world-backups/`, en la carpeta de `--to`.
 
 ## deploy
 

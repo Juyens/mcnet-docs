@@ -13,7 +13,8 @@ my-network/
 ├── .gitignore
 ├── schema/
 │   ├── server.schema.json
-│   └── manifest.schema.json
+│   ├── manifest.schema.json
+│   └── worlds.schema.json
 ├── manifests/
 │   └── survival/
 │       ├── server.rules.json

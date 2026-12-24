@@ -20,8 +20,8 @@ Each jar lives at `jars/<sha256>.jar`. Servers that use the same jar share one c
 ## Manage jars
 
 - `mcnet bucket status` shows whether mcnet can read, write and delete in the bucket, and warns about files no server uses.
-- `mcnet upload` sends only missing jars. A missing or changed local file stops the upload unless you use `--skip`. Use `--force` to upload existing objects again.
-- `mcnet upload --private-only` leaves out jars with a `url`, such as those from Modrinth. You save space, but if a public download disappears, the bucket has no copy.
+- `mcnet upload` sends the jars without a `url` that the bucket does not have, and the files of `bucket` rules. A missing or changed local file stops the upload unless you use `--skip`. Use `--force` to upload existing objects again.
+- `mcnet upload plugins` sends only jars. Add `--all` to include those with a `url`, such as the ones from Modrinth. They take more space, but the bucket keeps a copy if a public download disappears.
 - `mcnet fetch` restores missing or changed files. It must find them all before writing any. Stop the server first or use `--force`.
 - `mcnet validate --sources` checks that every jar has a `url` that works or a copy in the bucket.
 
@@ -51,6 +51,10 @@ mcnet remembers the version each machine last uploaded or fetched, so it can tel
 
 If a file changed on both sides, delete yours and run `mcnet fetch` to take the network's version, or run `mcnet upload --force` to share yours.
 
+## Worlds
+
+The bucket can also carry a world you built on your machine, at `worlds/<sha256>.zip`. You choose which ones and upload each by name. See [Move a world to production](/mcnet-docs/guides/worlds/).
+
 ## See what the bucket holds
 
 The bucket only stores hashes. `mcnet bucket list` shows the names your network gives them.
@@ -72,4 +76,4 @@ To look inside a folder, pass it to the command, as in `mcnet bucket list resour
 
 ## Remove unused files
 
-`mcnet bucket prune` asks before deleting jars that no server pins and files that no `bucket.json` lists. It stops if it can't read a server or finds no pins. It keeps uploads younger than `--min-age` days (default 1) in case another machine has committed a change you haven't pulled yet.
+`mcnet bucket prune` asks before deleting jars that no server pins, files that no `bucket.json` lists and worlds that no `worlds.json` lists. It stops if it can't read a server or finds no pins. It keeps uploads younger than `--min-age` days (default 1) in case another machine has committed a change you haven't pulled yet.
