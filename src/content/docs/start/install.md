@@ -34,7 +34,7 @@ Move the renamed file to a folder in your `PATH`.
 mcnet version
 ```
 
-You should see the version, operating system and architecture, for example `mcnet 0.8.0 (linux x86_64)`.
+You should see the version, operating system and architecture, for example `mcnet 0.9.0 (linux x86_64)`.
 
 ## Update mcnet
 
