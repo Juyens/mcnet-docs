@@ -1,9 +1,9 @@
 ---
-title: Llevar un mundo a producción
-description: Construye un mundo en tu equipo, súbelo al bucket como zip e instálalo en el servidor de producción.
+title: Compartir un mundo
+description: Construye un mundo en tu equipo, súbelo al bucket como zip y obtenlo en otros equipos y en producción.
 ---
 
-Los mundos pertenecen a cada servidor, por eso `deploy` nunca los toca. Para llevar uno que construiste en tu equipo, como un hub, súbelo al [bucket](/mcnet-docs/es/guides/bucket/) e instálalo en producción.
+Los mundos pertenecen a cada servidor, por eso `deploy` nunca los toca. Para compartir uno que construiste en tu equipo, como un hub, súbelo al [bucket](/mcnet-docs/es/guides/bucket/). Los demás equipos lo obtienen con `mcnet fetch`, y en producción lo instalas tú.
 
 ## Declara el mundo
 
@@ -42,7 +42,17 @@ mcnet upload world hub
 
 mcnet guarda el zip en `worlds/<sha256>.zip` y anota su hash en `servers/<server>/worlds.json`. Haz un commit con los dos archivos. Un mundo que no cambió no se vuelve a subir.
 
-## Instálalo
+## Obtenlo en otro equipo
+
+Después de `git pull`, ejecuta `mcnet fetch`, o `mcnet run` para iniciar también el servidor. Si el servidor no tiene el mundo, mcnet lo instala. Si hay una versión nueva de uno que ya tiene, pregunta antes de reemplazarlo y mueve el tuyo a `.world-backups/`, en `files/` del servidor.
+
+Si respondes que no, no vuelve a preguntar hasta que haya otra versión. Para instalarlo después, ejecuta `mcnet world install hub`.
+
+:::note
+Dos versiones de un mundo no se pueden mezclar. Acuerden quién construye en él en cada momento.
+:::
+
+## Instálalo en producción
 
 Detén el servidor de producción y ejecuta esto en una copia actualizada de la red. `--to` es la carpeta que usas con `mcnet deploy`.
 

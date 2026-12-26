@@ -53,7 +53,7 @@ Si un archivo cambió en ambos lados, elimina el tuyo y ejecuta `mcnet fetch` pa
 
 ## Mundos
 
-El bucket también puede llevar un mundo que construiste en tu equipo, en `worlds/<sha256>.zip`. Tú eliges cuáles y subes cada uno por su nombre. Consulta [Llevar un mundo a producción](/mcnet-docs/es/guides/worlds/).
+El bucket también puede llevar un mundo que construiste en tu equipo, en `worlds/<sha256>.zip`. Tú eliges cuáles y subes cada uno por su nombre. Consulta [Compartir un mundo](/mcnet-docs/es/guides/worlds/).
 
 ## Ver qué hay en el bucket
 

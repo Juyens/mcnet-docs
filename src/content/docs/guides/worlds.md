@@ -1,9 +1,9 @@
 ---
-title: Move a world to production
-description: Build a world on your machine, upload it to the bucket as a zip and install it on the production server.
+title: Share a world
+description: Build a world on your machine, upload it to the bucket as a zip and get it on other machines and in production.
 ---
 
-Worlds belong to each server, so `deploy` never touches them. To move one you built on your machine, such as a hub, upload it to the [bucket](/mcnet-docs/guides/bucket/) and install it in production.
+Worlds belong to each server, so `deploy` never touches them. To share one you built on your machine, such as a hub, upload it to the [bucket](/mcnet-docs/guides/bucket/). Other machines get it with `mcnet fetch`, and you install it in production.
 
 ## Declare the world
 
@@ -42,7 +42,17 @@ mcnet upload world hub
 
 mcnet stores the zip at `worlds/<sha256>.zip` and writes its hash to `servers/<server>/worlds.json`. Commit both files. An unchanged world is not uploaded again.
 
-## Install it
+## Get it on another machine
+
+After `git pull`, run `mcnet fetch`, or `mcnet run` to also start the server. A world the server does not have is installed. When there is a newer version of one it has, mcnet asks before replacing it and moves yours to `.world-backups/`, in the server's `files/`.
+
+If you decline, it does not ask again until there is another version. To install it later, run `mcnet world install hub`.
+
+:::note
+Two versions of a world cannot be merged. Agree on who builds in it at a time.
+:::
+
+## Install it in production
 
 Stop the production server and run this in an up-to-date copy of the network. `--to` is the folder you use with `mcnet deploy`.
 
