@@ -157,7 +157,7 @@ mcnet run [--server <name>] [--allow-missing] [--force] [-- <command>...]
 | `--allow-missing` | Start with the files that are here, without fetching any. |
 | `--force` | Start even if a world's `session.lock` is held. |
 
-Bring the server up to date as `mcnet fetch` does, and start it in `files/` with [secrets filled in](/mcnet-docs/concepts/secrets/). Without a command, it runs `run.bat` or `start.bat` on Windows, and `run.sh` or `start.sh` on Linux.
+Bring the server up to date as `mcnet fetch` does, and start it in `files/` with [secrets filled in](/mcnet-docs/concepts/secrets/). Without a command, it runs the script of `start` in [`server.json`](/mcnet-docs/reference/server-json/). If that is not set either, it looks for `run.bat` or `start.bat` on Windows, and `run.sh` or `start.sh` on Linux.
 
 If you changed a pinned jar on this machine, `run` stops instead of replacing it.
 

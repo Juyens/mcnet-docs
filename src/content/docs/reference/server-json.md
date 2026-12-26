@@ -12,6 +12,7 @@ Open `servers/<server>/server.json` to check which files mcnet expects. Each SHA
   "name": "survival",
   "minecraft": "26.3",
   "loader": "paper",
+  "start": { "windows": "run.bat", "linux": "run.sh" },
   "runtime": [
     {
       "path": "paper.jar",
@@ -39,6 +40,7 @@ Open `servers/<server>/server.json` to check which files mcnet expects. Each SHA
 | `minecraft` | no | The Minecraft version. A proxy has none. |
 | `proxy` | no | `true` for a proxy, such as Velocity. |
 | `loader` | no | The software that loads the plugins, with its Modrinth name, such as `paper` or `velocity`. |
+| `start` | no | The script `mcnet run` starts the server with on `windows` and on `linux`, relative to `files/`. |
 | `runtime` | yes | Pinned files the server needs that are not plugins. Can be empty. |
 | `plugins` | yes | Pinned plugin jars. Can be empty. |
 

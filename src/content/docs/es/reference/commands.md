@@ -157,7 +157,7 @@ mcnet run [--server <name>] [--allow-missing] [--force] [-- <command>...]
 | `--allow-missing` | Inicia el servidor con los archivos que hay, sin descargar ninguno. |
 | `--force` | Inicia el servidor aunque un mundo mantenga bloqueado `session.lock`. |
 
-Pone el servidor al día como `mcnet fetch` y lo inicia en `files/` con [los secretos ya incorporados](/mcnet-docs/es/concepts/secrets/). Si no indicas un comando, ejecuta `run.bat` o `start.bat` en Windows, y `run.sh` o `start.sh` en Linux.
+Pone el servidor al día como `mcnet fetch` y lo inicia en `files/` con [los secretos ya incorporados](/mcnet-docs/es/concepts/secrets/). Si no indicas un comando, ejecuta el script de `start` en [`server.json`](/mcnet-docs/es/reference/server-json/). Si tampoco está ahí, busca `run.bat` o `start.bat` en Windows, y `run.sh` o `start.sh` en Linux.
 
 Si cambiaste un jar registrado en este equipo, `run` se detiene en lugar de reemplazarlo.
 

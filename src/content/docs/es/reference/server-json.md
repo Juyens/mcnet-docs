@@ -12,6 +12,7 @@ Abre `servers/<server>/server.json` para ver qué archivos espera encontrar mcne
   "name": "survival",
   "minecraft": "26.3",
   "loader": "paper",
+  "start": { "windows": "run.bat", "linux": "run.sh" },
   "runtime": [
     {
       "path": "paper.jar",
@@ -39,6 +40,7 @@ Abre `servers/<server>/server.json` para ver qué archivos espera encontrar mcne
 | `minecraft` | No | Versión de Minecraft. Un proxy no tiene. |
 | `proxy` | No | `true` si es un proxy, como Velocity. |
 | `loader` | No | Plataforma que carga los plugins, con su nombre en Modrinth, como `paper` o `velocity`. |
+| `start` | No | Script con el que `mcnet run` inicia el servidor en `windows` y en `linux`, relativo a `files/`. |
 | `runtime` | Sí | Archivos de inicio registrados, salvo los plugins. La lista puede estar vacía. |
 | `plugins` | Sí | Archivos jar de los plugins registrados. La lista puede estar vacía. |
 
