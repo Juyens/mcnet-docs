@@ -34,7 +34,7 @@ Mueve el archivo con su nuevo nombre a una carpeta de tu `PATH`.
 mcnet version
 ```
 
-Deberías ver la versión, el sistema operativo y la arquitectura, por ejemplo `mcnet 0.7.0 (linux x86_64)`.
+Deberías ver la versión, el sistema operativo y la arquitectura, por ejemplo `mcnet 0.8.0 (linux x86_64)`.
 
 ## Actualizar mcnet
 
