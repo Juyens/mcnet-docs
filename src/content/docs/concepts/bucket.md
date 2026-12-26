@@ -53,7 +53,7 @@ If a file changed on both sides, delete yours and run `mcnet fetch` to take the 
 
 ## Worlds
 
-The bucket can also carry a world you built on your machine, at `worlds/<sha256>.zip`. You choose which ones and upload each by name. See [Move a world to production](/mcnet-docs/guides/worlds/).
+The bucket can also carry a world you built on your machine, at `worlds/<sha256>.zip`. You choose which ones and upload each by name. See [Share a world](/mcnet-docs/guides/worlds/).
 
 ## See what the bucket holds
 

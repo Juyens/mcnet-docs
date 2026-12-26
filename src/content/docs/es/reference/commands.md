@@ -148,15 +148,18 @@ Consulta la regla y el manifiesto que se aplican a una ruta. Usa una ruta relati
 ## run
 
 ```
-mcnet run --server <name> [--allow-missing] [--force] -- <command>...
+mcnet run [--server <name>] [--allow-missing] [--force] [-- <command>...]
 ```
 
 | Opción | Uso |
 |---|---|
-| `--allow-missing` | Inicia el servidor aunque falten archivos registrados o sus hashes no coincidan. |
+| `--server <name>` | El servidor. Solo hace falta cuando la red tiene varios. |
+| `--allow-missing` | Inicia el servidor con los archivos que hay, sin descargar ninguno. |
 | `--force` | Inicia el servidor aunque un mundo mantenga bloqueado `session.lock`. |
 
-Ejecuta tu comando en `files/` con [los secretos ya incorporados](/mcnet-docs/es/concepts/secrets/).
+Pone el servidor al día como `mcnet fetch` y lo inicia en `files/` con [los secretos ya incorporados](/mcnet-docs/es/concepts/secrets/). Si no indicas un comando, ejecuta `run.bat` o `start.bat` en Windows, y `run.sh` o `start.sh` en Linux.
+
+Si cambiaste un jar registrado en este equipo, `run` se detiene en lugar de reemplazarlo.
 
 ## upload
 
@@ -168,7 +171,7 @@ mcnet upload world <name> [--server <name>] [--force]
 
 - `upload` sube los jar registrados sin `url` y los archivos de las reglas `bucket`.
 - `upload plugins` sube solo los jar.
-- `upload world` sube como zip un mundo de `world.rules.json`. El servidor debe estar detenido. Consulta [Llevar un mundo a producción](/mcnet-docs/es/guides/worlds/).
+- `upload world` sube como zip un mundo de `world.rules.json`. El servidor debe estar detenido. Consulta [Compartir un mundo](/mcnet-docs/es/guides/worlds/).
 
 | Opción | Uso |
 |---|---|
@@ -179,10 +182,15 @@ mcnet upload world <name> [--server <name>] [--force]
 ## fetch
 
 ```
-mcnet fetch [--server <name>] [--force]
+mcnet fetch [--server <name>] [--force] [--yes]
 ```
 
 Recupera los archivos jar que faltan o cambiaron y los [archivos del bucket](/mcnet-docs/es/concepts/bucket/#archivos-guardados-en-el-bucket) que faltan o están desactualizados. Los obtiene de una copia local, del bucket o de la `url` del jar. Usa `--force` para escribir con el servidor en marcha.
+
+También:
+
+- Instala los [mundos subidos](/mcnet-docs/es/guides/worlds/) que el servidor no tiene y pregunta antes de reemplazar uno que tiene una versión nueva. Con `--yes` no pregunta. El servidor debe estar detenido.
+- Mueve a `plugins/.old/` los plugins que instaló y que la red ya no tiene. Los jar que agregaste a mano se quedan.
 
 ## bucket list
 
@@ -223,15 +231,15 @@ Confirma para borrar los archivos jar que ningún servidor usa, los que no apare
 ## world install
 
 ```
-mcnet world install <name> --to <folder> [--server <name>]
+mcnet world install <name> [--to <folder>] [--server <name>]
 ```
 
 | Opción | Uso |
 |---|---|
-| `--to <folder>` | La carpeta que tiene una carpeta por servidor, como en `deploy`. Obligatoria. |
+| `--to <folder>` | La carpeta que tiene una carpeta por servidor, como en `deploy`. Si no la indicas, el mundo va al servidor de esta red. |
 | `--server <name>` | El servidor. Solo hace falta cuando varios declaran el mundo. |
 
-Reemplaza un [mundo declarado](/mcnet-docs/es/guides/worlds/) de un servidor con el que se subió. El servidor debe estar detenido. El mundo anterior se mueve a `.world-backups/`, en la carpeta de `--to`.
+Reemplaza un [mundo declarado](/mcnet-docs/es/guides/worlds/) de un servidor con el que se subió. El servidor debe estar detenido. El mundo anterior se mueve a `.world-backups/`, en la carpeta de `--to` o en `files/` del servidor.
 
 ## deploy
 

@@ -148,15 +148,18 @@ Find the matching rule and manifest. Give a path relative to `files/` or include
 ## run
 
 ```
-mcnet run --server <name> [--allow-missing] [--force] -- <command>...
+mcnet run [--server <name>] [--allow-missing] [--force] [-- <command>...]
 ```
 
 | Option | Meaning |
 |---|---|
-| `--allow-missing` | Start even if pinned files are missing or differ from their pin. |
+| `--server <name>` | The server. Only needed when the network has several. |
+| `--allow-missing` | Start with the files that are here, without fetching any. |
 | `--force` | Start even if a world's `session.lock` is held. |
 
-Start your command in `files/` with [secrets filled in](/mcnet-docs/concepts/secrets/).
+Bring the server up to date as `mcnet fetch` does, and start it in `files/` with [secrets filled in](/mcnet-docs/concepts/secrets/). Without a command, it runs `run.bat` or `start.bat` on Windows, and `run.sh` or `start.sh` on Linux.
+
+If you changed a pinned jar on this machine, `run` stops instead of replacing it.
 
 ## upload
 
@@ -168,7 +171,7 @@ mcnet upload world <name> [--server <name>] [--force]
 
 - `upload` sends the pinned jars without a `url` and the files of `bucket` rules.
 - `upload plugins` sends only the jars.
-- `upload world` sends a world of `world.rules.json` as a zip. The server must be stopped. See [Move a world to production](/mcnet-docs/guides/worlds/).
+- `upload world` sends a world of `world.rules.json` as a zip. The server must be stopped. See [Share a world](/mcnet-docs/guides/worlds/).
 
 | Option | Meaning |
 |---|---|
@@ -179,10 +182,15 @@ mcnet upload world <name> [--server <name>] [--force]
 ## fetch
 
 ```
-mcnet fetch [--server <name>] [--force]
+mcnet fetch [--server <name>] [--force] [--yes]
 ```
 
 Restore jars that are missing or changed and [bucket files](/mcnet-docs/concepts/bucket/#files-kept-in-the-bucket) that are missing or out of date. They come from a local copy, the bucket or the jar's `url`. Use `--force` to write while the server runs.
+
+It also:
+
+- Installs the [uploaded worlds](/mcnet-docs/guides/worlds/) the server does not have, and asks before replacing one that has a newer version. With `--yes` it does not ask. The server must be stopped.
+- Moves to `plugins/.old/` the plugins it installed that the network no longer has. Jars you added by hand stay.
 
 ## bucket list
 
@@ -223,15 +231,15 @@ Confirm to delete jars that no server pins, files that no `bucket.json` lists an
 ## world install
 
 ```
-mcnet world install <name> --to <folder> [--server <name>]
+mcnet world install <name> [--to <folder>] [--server <name>]
 ```
 
 | Option | Meaning |
 |---|---|
-| `--to <folder>` | The folder that has one folder per server, as in `deploy`. Required. |
+| `--to <folder>` | The folder that has one folder per server, as in `deploy`. Without it, the world goes to the server of this network. |
 | `--server <name>` | The server. Only needed when several declare the world. |
 
-Replace a [declared world](/mcnet-docs/guides/worlds/) of a server with the uploaded one. The server must be stopped. The previous world is moved to `.world-backups/` in the folder of `--to`.
+Replace a [declared world](/mcnet-docs/guides/worlds/) of a server with the uploaded one. The server must be stopped. The previous world is moved to `.world-backups/` in the folder of `--to` or in the server's `files/`.
 
 ## deploy
 
